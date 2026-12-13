@@ -7,10 +7,11 @@ Responde siempre en **castellano, informal y directo**. Si Jorge se equivoca, d�
 ## Al empezar CADA sesión
 1. `bash setup.sh` (fuentes, Playwright/Chromium, HyperFrames). Es idempotente.
 2. Lee `docs/roadmap.md` para saber en qué vídeo estamos.
-3. La primera vez que haga falta un motor o librería que no esté en `lib/`, expórtalo del proyecto de claude.ai «🧵 Tirando del Hilo» (carpetas `claude/vox-canvas`, `claude/shorts-lib`, `claude/globo3d`, `claude/motion-lib`, `claude/miniaturas`) con la herramienta Projects y guárdalo en `lib/` con el mismo nombre. Haz commit para no repetirlo.
+3. Lee `lib/README.md`: el motor real de la serie está en `lib/espana_me_aterra/` (cópialo a `produccion/<video>/` para cada vídeo nuevo). Si falta alguna pieza antigua (tablero de corcho, shorts-lib…), pídesela a Jorge.
+4. Guiones y mega prompts anteriores en `docs/guiones/` como referencia de estilo y estructura.
 
 ## Estructura
-- `lib/` motores y librerías (vox-canvas 16:9, shorts-lib, globo3d, motion-lib).
+- `lib/` motores: `espana_me_aterra/` (motor real de la serie, con imágenes y voces), `vox-canvas/` (motor San Javier + herramientas de render), `globo3d/`, `miniaturas_mapas/`.
 - `shorts/plantilla_papercut/` **plantilla aprobada de Shorts** (Valentich v2): recortes de papel con borde blanco tipo pegatina, decorados completos, personajes que actúan, subtítulos pequeños en caja azul con palabra clave amarilla, contadores de «motivo», transición de franjas, SÍGUENOS → ¡GRACIAS! y COMPÁRTELO.
 - `cta/` CTA de suscripción v7 (sin música). Va justo después del caso 1 en los vídeos largos.
 - `assets/sonidos/` whooshes y efectos REALES de Jorge. `assets/musica/` música aprobada. `assets/fuentes/`. `assets/miniaturas_referencia/` las miniaturas que funcionan.
@@ -32,7 +33,7 @@ Responde siempre en **castellano, informal y directo**. Si Jorge se equivoca, d�
 - 10-12 min, 1920x1080, 30 fps. Intro con gancho ≈20 s que cumple la promesa de la miniatura en los primeros 10 s y termina en «Vamos a tirar del hilo».
 - Tres expedientes (1/3, 2/3, 3/3) con escalada; 4 revelaciones por caso, analogías, momento de honestidad (explicación oficial/escéptica), un «a día de hoy…», frases puente y loops de retención.
 - CTA v7 tras el caso 1 (el guion no lleva frase de suscripción). Cierre: recap en el mapa + «Tú decides.» con logo.
-- Motor: `lib/vox-canvas` (motor_srbes_fusion.html / motor_bloque_aum.html). Transiciones deslizadas L/U/Z, cámara siempre viva, máximo dos textos a la vez, sin subtítulo continuo, sin texto 3D extruido.
+- Motor: `lib/espana_me_aterra` (base) + piezas de `lib/vox-canvas/motor_srbes_fusion.html`. Transiciones deslizadas L/U/Z, cámara siempre viva, máximo dos textos a la vez, sin subtítulo continuo, sin texto 3D extruido.
 - Sin el límite de 25 MB: aquí se renderiza el vídeo entero en un archivo (libx264, crf 19-20).
 - Descripción con 5 capítulos-gancho (sin decir el caso tal cual), etiquetas y fuentes.
 
