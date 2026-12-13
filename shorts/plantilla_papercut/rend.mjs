@@ -1,5 +1,5 @@
 import fs from 'fs';import { createRequire } from 'module';import { execSync } from 'child_process';
-const require=createRequire(import.meta.url);const G=execSync('npm root -g').toString().trim();const {chromium}=require(G+'/playwright');
+const require=createRequire(import.meta.url);const G=execSync('npm root -g').toString().trim();const {chromium}=await import('playwright');
 const a=process.argv.slice(2);const b=await chromium.launch({args:['--allow-file-access-from-files','--disable-web-security']});const p=await b.newPage({viewport:{width:1080,height:1920}});
 p.on('pageerror',e=>console.log('ERR',e.message));p.on('console',m=>console.log('LOG',m.text()));
 await p.goto('file://'+process.cwd()+'/index.html');await p.evaluate(()=>window.ready);

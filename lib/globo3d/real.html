@@ -1,0 +1,75 @@
+<!doctype html><html><head><meta charset="utf-8">
+<style>
+@font-face{font-family:Poppins;font-weight:800;src:url(fonts/poppins-latin-800-normal.woff2)}
+@font-face{font-family:Poppins;font-weight:600;src:url(fonts/poppins-latin-600-normal.woff2)}
+html,body{margin:0;overflow:hidden;background:#02040a}
+#c{position:absolute;inset:0}
+#ov{position:absolute;inset:0;pointer-events:none;font-family:Poppins}
+.vig{position:absolute;inset:0;background:radial-gradient(ellipse at center,transparent 50%,rgba(0,0,0,.6))}
+#mk{position:absolute;width:0;height:0}
+#mk .dot{position:absolute;left:-15px;top:-15px;width:30px;height:30px;border-radius:50%;background:#e0182e;box-shadow:0 0 26px rgba(224,24,46,1);border:5px solid #fff;box-sizing:border-box}
+#mk .ring{position:absolute;border:5px solid #ff2a3c;border-radius:50%}
+#card{position:absolute;background:#efe6d3;color:#1d1510;padding:20px 34px 22px;box-shadow:0 18px 40px rgba(0,0,0,.7);border-left:14px solid #e0182e;white-space:nowrap}
+#card .k{font-weight:600;font-size:28px;letter-spacing:6px;color:#c4121f}
+#card .t{font-weight:800;font-size:66px;line-height:1.05}
+#line{position:absolute;height:5px;background:#efe6d3;transform-origin:0 50%}
+.lbl{position:absolute;font-weight:800;color:#fff;letter-spacing:16px;font-size:72px;text-shadow:0 4px 24px rgba(0,0,0,.9);transform:translate(-50%,-50%)}
+#coord{position:absolute;left:70px;top:260px;background:#1d1510;padding:10px 22px;font-weight:600;font-size:34px;letter-spacing:4px;color:#efe6d3}
+#coord b{color:#e0182e}
+</style></head><body>
+<canvas id="c"></canvas>
+<div id="ov"><div class="lbl" id="can"></div>
+ <div id="mk"><div class="ring" id="r1"></div><div class="ring" id="r2"></div><div class="dot"></div></div>
+ <div id="line"></div><div id="card"><div class="k" id="ck"></div><div class="t" id="ct"></div></div>
+ <div id="coord"></div><div class="vig"></div></div>
+<script type="importmap">{"imports":{"three":"./node_modules/three/build/three.module.js"}}</script>
+<script type="module">
+import * as THREE from 'three';
+const C=await (await fetch(new URLSearchParams(location.search).get('cfg')||'cfg_real.json')).json();
+const W=C.W||1080,H=C.H||1920,DUR=C.dur||6,V=H>W,FOV=V?50:32;
+document.body.style.width=W+'px';document.body.style.height=H+'px';
+const $=id=>document.getElementById(id);
+$('can').textContent=C.region.text;$('ck').textContent=C.kicker||'';$('ct').textContent=C.title;
+const renderer=new THREE.WebGLRenderer({canvas:$('c'),antialias:true,preserveDrawingBuffer:true});
+renderer.setSize(W,H,false);renderer.setClearColor(0x02040a);renderer.outputColorSpace=THREE.SRGBColorSpace;
+const scene=new THREE.Scene();const cam=new THREE.PerspectiveCamera(FOV,W/H,0.001,100);
+const D2R=Math.PI/180;
+const v3=(lat,lon,r=1)=>{const phi=(lon+180)*D2R,th=(90-lat)*D2R;return new THREE.Vector3(-Math.cos(phi)*Math.sin(th)*r,Math.cos(th)*r,Math.sin(phi)*Math.sin(th)*r)};
+const tl=new THREE.TextureLoader();
+const load=(u,srgb=true)=>new Promise(r=>tl.load(u,t=>{if(srgb)t.colorSpace=THREE.SRGBColorSpace;t.anisotropy=16;r(t)}));
+const [day,bump,spec,clouds]=await Promise.all([load('real/earth-blue-marble.jpg'),load('real/elev_bump_4k.jpg',false),load('real/earth_specular_2048.jpg',false),load('real/fair_clouds_4k.png')]);
+const earth=new THREE.Mesh(new THREE.SphereGeometry(1,256,128),new THREE.MeshPhongMaterial({map:day,bumpMap:bump,bumpScale:0.012,specularMap:spec,specular:new THREE.Color(0x335577),shininess:18}));
+scene.add(earth);
+const cl=new THREE.Mesh(new THREE.SphereGeometry(1.006,192,96),new THREE.MeshLambertMaterial({map:clouds,transparent:true,opacity:.75,depthWrite:false}));scene.add(cl);
+const atm=new THREE.Mesh(new THREE.SphereGeometry(1.07,128,64),new THREE.ShaderMaterial({transparent:true,side:THREE.BackSide,depthWrite:false,blending:THREE.AdditiveBlending,
+ uniforms:{o:{value:1}},vertexShader:`varying vec3 n;void main(){n=normalize(normalMatrix*normal);gl_Position=projectionMatrix*modelViewMatrix*vec4(position,1.);}`,
+ fragmentShader:`uniform float o;varying vec3 n;void main(){float i=pow(0.75-dot(n,vec3(0,0,1.)),3.);gl_FragColor=vec4(0.35,0.6,1.0,1.)*i*o*1.4;}`}));scene.add(atm);
+{const g=new THREE.BufferGeometry(),p=[];let s=7;const rnd=()=>(s=(s*16807)%2147483647)/2147483647;
+ for(let i=0;i<3000;i++){const v=new THREE.Vector3(rnd()-.5,rnd()-.5,rnd()-.5).normalize().multiplyScalar(40);p.push(v.x,v.y,v.z)}
+ g.setAttribute('position',new THREE.Float32BufferAttribute(p,3));scene.add(new THREE.Points(g,new THREE.PointsMaterial({color:0xcfd8e8,size:0.05,transparent:true,opacity:.8})));}
+scene.add(new THREE.AmbientLight(0xffffff,0.35));const sun=new THREE.DirectionalLight(0xfff4e6,2.6);scene.add(sun);
+const TGT=C.target,ST=C.start||{lat:40,lon:-3},EA=C.endAlt||0.32,TD=C.tilt??3;
+const ease=x=>x<.5?4*x*x*x:1-Math.pow(-2*x+2,3)/2,clp=(x,a,b)=>Math.min(1,Math.max(0,(x-a)/(b-a))),lerp=(a,b,t)=>a+(b-a)*t;
+function proj(p){const v=p.clone().project(cam);return {x:(v.x+1)/2*W,y:(1-v.y)/2*H}}
+let dlon=TGT.lon-ST.lon;if(dlon>180)dlon-=360;if(dlon<-180)dlon+=360;
+window.render=function(T){const t=T*10/DUR;
+  const s1=ease(clp(t,0,5.2));const lon=ST.lon+dlon*s1,lat=lerp(ST.lat,TGT.lat,s1);
+  const dv=ease(clp(t,3.8,8.6));const alt=Math.exp(lerp(Math.log(2.6),Math.log(EA),dv));
+  const tilt=ease(clp(t,5.5,9.2));
+  cam.position.copy(v3(lat-TD*tilt,lon,1+alt));cam.up.set(0,1,0);
+  cam.lookAt(v3(lat,lon,1).multiplyScalar(1-clp(alt,0.3,1.4)));
+  cam.fov=FOV-4*ease(clp(t,8.6,10));cam.updateProjectionMatrix();
+  cl.rotation.y=T*0.01;
+  const sp=v3(lat+18,lon-35,6);sun.position.copy(sp);
+  renderer.render(scene,cam);
+  const r=proj(v3(C.region.lat,C.region.lon,1)),co=clp(t,3.0,3.6)*(1-clp(t,5.6,6.2));
+  $('can').style.left=r.x+'px';$('can').style.top=r.y+'px';$('can').style.opacity=co;$('can').style.letterSpacing=(16+10*clp(t,3,6.2))+'px';
+  const m=proj(v3(TGT.lat,TGT.lon,1)),mo=clp(t,7.2,7.7);const mk=$('mk');mk.style.left=m.x+'px';mk.style.top=m.y+'px';mk.style.opacity=mo;mk.style.transform=`scale(${mo<1?0.2+0.8*ease(mo):1})`;
+  [['r1',0],['r2',0.6]].forEach(([id,o])=>{const p=((t-7.4+o)%1.2+1.2)%1.2/1.2;const rr=18+110*p;const e=$(id);e.style.width=e.style.height=2*rr+'px';e.style.left=e.style.top=-rr+'px';e.style.opacity=t>7.4?(1-p):0});
+  const card=$('card'),cp=ease(clp(t,7.7,8.3)),cw=card.offsetWidth;const cx=V?m.x-cw/2:m.x+130,cy=V?m.y+260:m.y-210;
+  card.style.left=Math.max(60,Math.min(W-60-cw,cx))+'px';card.style.top=(cy-60)+'px';card.style.opacity=cp;card.style.clipPath=`inset(0 ${100-100*cp}% 0 0)`;
+  const ln=$('line');const dx=0,dy=(cy-60)-m.y;const L=Math.abs(dy)*ease(clp(t,7.5,7.9));ln.style.left=m.x+'px';ln.style.top=m.y+'px';ln.style.width=L+'px';ln.style.transform=`rotate(${Math.atan2(dy,dx)}rad)`;ln.style.opacity=mo;
+  const s=C.coords||'';const n=Math.floor(s.length*clp(t,8.1,9.1));$('coord').style.opacity=n?1:0;$('coord').innerHTML=n?`<b>●</b> ${s.slice(0,n)}`:'';
+};
+window.ready=true;
+</script></body></html>

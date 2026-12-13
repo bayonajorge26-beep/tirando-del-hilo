@@ -4,7 +4,7 @@ import { createRequire } from 'module';
 import { execSync } from 'child_process';
 const require = createRequire(import.meta.url);
 const G = execSync('npm root -g').toString().trim();
-const { chromium } = require(G + '/playwright');
+const { chromium } = await import('playwright');
 const DUR = 13.4, FPS = 30;
 const args = process.argv.slice(2);
 const b = await chromium.launch();

@@ -8,3 +8,15 @@ produccion/**/*.mp4
 produccion/**/*.wav
 *.log
 .env
+lib/globo3d/real/
+lib/globo3d/fonts/
+lib/globo3d/node_modules/
+lib/globo3d/package*.json
+test_*.jpg
+package.json
+package-lock.json
+shorts/plantilla_papercut/fonts
+shorts/plantilla_papercut/snd
+shorts/plantilla_papercut/node_modules
+lib/vox-canvas/fonts
+skills-lock.json
