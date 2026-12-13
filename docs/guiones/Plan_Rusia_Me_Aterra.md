@@ -92,3 +92,17 @@ Escalada: luces en el cielo → restos físicos → cazas militares → el espac
 - Recurso «abstracto» propuesto: La Red como red física. Cada expediente es un nudo del mapa de Rusia; el hilo rojo los va uniendo, y en el cierre la red entera se ilumina con los ~300 nudos sin explicar.
 - Frases a vigilar en la voz: el chico que «desaparece» en Vorónezh y «el miedo les duró varios días» (están en estilo indirecto, pero pueden sonar dramáticas).
 - Voz: ~11.700 créditos de ElevenLabs (2,9/palabra). No se genera sin OK.
+
+## Plan visual (sacado de brasil.mp4, 13 dic)
+Brasil dura 7:40 y cambia de plano cada ~3 s. Se mantiene su lenguaje tal cual:
+- **Intro:** como el cockpit de Brasil, abre con la imagen más fuerte (Vorónezh: bola roja en el parque y la figura con sello SEGÚN LOS TESTIGOS). Después, el globo de Google Earth sobre Rusia con 5 chinchetas y etiquetas cortas unidas por la línea roja: «UNA MEDUSA», «ALGO QUE CAYÓ», «UN DISCO», «DESDE EL ESPACIO», «UNAS FIGURAS». Termina en «VAMOS A TIRAR DEL HILO» con la línea roja.
+- **Expedientes:** kicker «EXPEDIENTE 1/5» + nombre del lugar en caja roja sobre el mapa, con la hora en caja (como «21 00»).
+- **Escenas:** foto-realistas, nocturnas y frías, con siluetas y sin caras. Frases cortas en caja roja y un kicker pequeño espaciado encima.
+- **Corcho con polaroids** (fotos reales): Plátov, Oberg, Máltsev, Manárov, Afanásiev, Sílanov. Sellos ESCÉPTICO, DESCLASIFICADO, RECONOCIDO.
+- **Fichas tipo índice:** «NOTA TASS · 1977», «DECLARACIÓN · MÁLTSEV 1990», «ANÁLISIS · ALTURA 611».
+- **Escritorio retro con carpetas** PETROZAVODSK_1977, ALTURA611_1986, PERESLAVL_1990, MIR_1991, VORONEZH_1989. Ahí se abren los PDF reales desclasificados por la CIA (C05516709, C05517697), que son de dominio público.
+- **Radar** (Pereslavl): el radar verde con el número grande, «2 LUCES · SIN RESPUESTA».
+- **Escépticos:** grietas blancas con la lista de explicaciones.
+- **Metraje real:** el clip de Vremia de la Mir, 3-5 s, dentro de un marco de televisión antigua con la voz encima.
+- **Vorónezh:** los testigos son menores. Van como en Varginha con los tres pictogramas blancos, **nunca cuerpos ni planos de espaldas** («SALEN CORRIENDO» de Brasil no se repite aquí).
+- **Cierre:** el mapa con la red completa iluminada, «ESTO ES LO QUE CONCLUYÓ LA RED» y el «300» grande, «Tú decides.», la caja de comentarios «Ahora te toca a ti» y la tarjeta final hacia Manises.
