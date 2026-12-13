@@ -116,3 +116,9 @@ Brasil dura 7:40 y cambia de plano cada ~3 s. Se mantiene su lenguaje tal cual:
 
 ## HyperFrames
 Mismo principio que nuestro motor (Chrome sin cabeza que avanza fotograma a fotograma + ffmpeg). Se usa como **catálogo** de transiciones, cámara y mapas para copiar piezas al motor, no como sustituto. `/reverse-any-video` y `/style-sampling` son de pago (Pro): no se usan sin OK.
+
+## Voz generada (13 dic, 23:38)
+- ElevenLabs, voz YT Hilo, eleven_v4, una toma por bloque (límite de 5.000 caracteres por petición): 8 partes, 12.450 créditos.
+- Duraciones: intro 62,6 s · Petrozavodsk 137,5 + 157,1 s · Dalnegorsk 250,2 s · Pereslavl 247,7 s · Mir 203,3 s · Vorónezh 282,1 s · cierre 137,0 s. **Total 1.477 s = 24:37.**
+- Ritmo real de este guion: **174 ppm** (más rápido que Talavera/Canarias, 164). Para próximos largos, calcular con ~170 ppm.
+- Flujo de ElevenLabs: https://elevenlabs.io/app/flows/yUVij11Mm7ZiuyKpN4j1 (la nube no puede descargar de elevenlabsusercontent.com).
