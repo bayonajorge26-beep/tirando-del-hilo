@@ -106,3 +106,13 @@ Brasil dura 7:40 y cambia de plano cada ~3 s. Se mantiene su lenguaje tal cual:
 - **Metraje real:** el clip de Vremia de la Mir, 3-5 s, dentro de un marco de televisión antigua con la voz encima.
 - **Vorónezh:** los testigos son menores. Van como en Varginha con los tres pictogramas blancos, **nunca cuerpos ni planos de espaldas** («SALEN CORRIENDO» de Brasil no se repite aquí).
 - **Cierre:** el mapa con la red completa iluminada, «ESTO ES LO QUE CONCLUYÓ LA RED» y el «300» grande, «Tú decides.», la caja de comentarios «Ahora te toca a ti» y la tarjeta final hacia Manises.
+
+## Ideas de edición aprobadas (13 dic)
+1. **La Red como hilo conductor.** Mapa con red de hilo rojo y un nudo por expediente; las frases puente son viajes por el hilo; en el cierre se encienden ~300 nudos («trescientos nudos que nadie supo desatar»).
+2. **Código fijo de honestidad.** En cada «Aquí toca ser honestos» se pasa a papel de archivo, texto a máquina y sello VERSIÓN OFICIAL.
+3. **Truco de la Mir.** El objeto crece hasta parecer una nave y luego la cámara se aleja y enseña que es un trocito pegado a la ventanilla (parallax). En el guion, la analogía va ahora antes de lo que dijo Manárov.
+4. **Metraje real como transmisión interceptada.** Marco de teletipo FBIS con hora y fuente. Se planta en el caso 1 («al otro lado del telón alguien está escuchando») y se paga en el caso 3.
+- Extra: los nombres de lugar se transforman de cirílico a castellano.
+
+## HyperFrames
+Mismo principio que nuestro motor (Chrome sin cabeza que avanza fotograma a fotograma + ffmpeg). Se usa como **catálogo** de transiciones, cámara y mapas para copiar piezas al motor, no como sustituto. `/reverse-any-video` y `/style-sampling` son de pago (Pro): no se usan sin OK.
