@@ -87,11 +87,11 @@ Escalada: luces en el cielo → restos físicos → cazas militares → el espac
 - Que Jorge consiga los clips/recortes que quiera usar (yo no puedo descargarlos).
 
 ## Borrador 1 del guion (13 dic)
-- Archivo: `docs/guiones/RusiaMeAterra_guion.txt`. ~4.050 palabras ≈ 26 min + CTA. Números y años en letras.
+- Archivo: `docs/guiones/RusiaMeAterra_guion.txt` (borrador 4): 4.296 palabras narrables. Ritmo real de la voz YT Hilo medido en talavera/canarias (texto + mp3): 164 ppm → 26,2 min de voz + CTA 13 s ≈ 26,5-27 min. Números y años en letras.
 - Puente final: «El caso OVNI más misterioso de España» (Manises, el más visto del canal), enlazado desde el general de Pereslavl.
 - Recurso «abstracto» propuesto: La Red como red física. Cada expediente es un nudo del mapa de Rusia; el hilo rojo los va uniendo, y en el cierre la red entera se ilumina con los ~300 nudos sin explicar.
 - Frases a vigilar en la voz: el chico que «desaparece» en Vorónezh y «el miedo les duró varios días» (están en estilo indirecto, pero pueden sonar dramáticas).
-- Voz: ~11.700 créditos de ElevenLabs (2,9/palabra). No se genera sin OK.
+- Voz: ~12.500 créditos de ElevenLabs (2,9/palabra). No se genera sin OK.
 
 ## Plan visual (sacado de brasil.mp4, 13 dic)
 Brasil dura 7:40 y cambia de plano cada ~3 s. Se mantiene su lenguaje tal cual:
