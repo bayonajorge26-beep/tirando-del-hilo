@@ -1,0 +1,10 @@
+node_modules/
+.agents/
+.claude/skills/
+**/fr/
+**/fr*/
+**/prev/
+produccion/**/*.mp4
+produccion/**/*.wav
+*.log
+.env

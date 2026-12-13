@@ -1,0 +1,179 @@
+<!doctype html><html><head><meta charset="utf-8">
+<style>
+@font-face{font-family:R;font-weight:400;src:url(node_modules/@fontsource/roboto/files/roboto-latin-400-normal.woff2)}
+@font-face{font-family:R;font-weight:500;src:url(node_modules/@fontsource/roboto/files/roboto-latin-500-normal.woff2)}
+@font-face{font-family:R;font-weight:700;src:url(node_modules/@fontsource/roboto/files/roboto-latin-700-normal.woff2)}
+html,body{margin:0;width:1920px;height:1080px;overflow:hidden;background:#0f0f0f;font-family:R,sans-serif;color:#f1f1f1}
+#stage{position:absolute;inset:0;perspective:1700px;perspective-origin:960px 540px;overflow:hidden}
+#tilt{position:absolute;left:0;top:0;width:1920px;height:1080px;transform-origin:960px 540px;transform-style:flat}
+#plate{position:absolute;left:-2500px;top:-2500px;width:6920px;height:6080px;background:#0f0f0f}
+#cam{position:absolute;transform-style:flat;left:0;top:0;width:1920px;height:2400px;transform-origin:0 0}
+.abs{position:absolute}
+#banner{left:80px;top:28px;width:1760px;height:284px;border-radius:18px;background:url(img/banner_crop.jpg) center/cover}
+#avatar{left:80px;top:350px;width:230px;height:230px;border-radius:50%;background:url(img/logo_s.jpg) center/cover}
+#ring{left:68px;top:338px;width:254px;height:254px;border-radius:50%;border:5px solid #ff2a2a;opacity:0}
+#name{left:345px;top:350px;font-size:62px;font-weight:700;letter-spacing:-.5px}
+#meta{left:345px;top:432px;font-size:26px;color:#aaa}
+#meta b{color:#f1f1f1;font-weight:500}
+#desc{left:345px;top:474px;font-size:26px;color:#aaa}
+#subBtn{left:345px;top:528px;height:64px;padding:0 34px;border-radius:32px;background:#f1f1f1;color:#0f0f0f;font-size:27px;font-weight:500;display:flex;align-items:center;gap:12px;white-space:nowrap}
+#subBtn.on{background:#272727;color:#f1f1f1}
+#bell{width:30px;height:30px;display:none}
+#subBtn.on #bell{display:block}
+#chev{display:none;font-size:22px}
+#subBtn.on #chev{display:block}
+#menu{z-index:10;left:345px;top:604px;width:340px;background:#282828;border-radius:14px;padding:12px 0;opacity:0;box-shadow:0 8px 30px rgba(0,0,0,.6)}
+.mi{display:flex;align-items:center;gap:20px;padding:14px 26px;font-size:25px}
+.mi.sel{background:#3e3e3e}
+#tabs{left:80px;top:640px;width:1760px;height:64px;border-bottom:2px solid #303030;display:flex;gap:56px;font-size:27px;font-weight:500;color:#aaa;align-items:center}
+#tabs .act{color:#f1f1f1;position:relative}
+#tabs .act:after{content:"";position:absolute;left:0;right:0;bottom:-19px;height:4px;background:#f1f1f1}
+.card{position:absolute;width:410px}
+.th{width:410px;height:231px;border-radius:14px;background-size:cover;background-position:center;position:relative}
+.dur{position:absolute;right:10px;bottom:10px;background:rgba(0,0,0,.85);font-size:19px;font-weight:500;padding:3px 7px;border-radius:6px}
+.tt{margin-top:14px;font-size:24px;font-weight:500;line-height:32px;max-height:64px;overflow:hidden}
+.vw{margin-top:6px;font-size:21px;color:#aaa}
+#thread{left:0;top:0}
+#bar{left:0;top:0;opacity:0;display:flex;gap:14px}
+.pill{height:62px;border-radius:31px;background:#272727;display:flex;align-items:center;gap:14px;padding:0 26px;font-size:25px;font-weight:500}
+#cmts{left:0;top:0}
+.cm{position:absolute;display:flex;gap:16px;width:560px;background:#1f1f1f;border:1px solid #333;border-radius:18px;padding:18px 20px;opacity:0;box-shadow:0 10px 30px rgba(0,0,0,.6)}
+.cav{width:52px;height:52px;border-radius:50%;flex:none;display:flex;align-items:center;justify-content:center;font-weight:700;font-size:24px}
+.cu{font-size:21px;color:#aaa;font-weight:500}
+.ct{font-size:24px;margin-top:4px;line-height:31px}
+#cursor{position:absolute;left:0;top:0;width:46px;height:46px;z-index:50}
+#ripple{position:absolute;width:20px;height:20px;border-radius:50%;border:4px solid #fff;opacity:0;z-index:49}
+#fade{position:absolute;inset:0;background:#000;pointer-events:none;z-index:60}
+#vig{position:absolute;inset:0;pointer-events:none;z-index:55;background:radial-gradient(ellipse at center,rgba(0,0,0,0) 55%,rgba(0,0,0,.55) 100%)}
+</style></head><body>
+<div id="stage"><div id="tilt"><div id="plate"></div><div id="cam">
+  <div id="banner" class="abs"></div>
+  
+  <div id="avatar" class="abs"></div>
+  <div id="name" class="abs">Tirando del Hilo</div>
+  <div id="meta" class="abs"><b>@TirandoDelHilo-ESP</b> · <span id="subs">120</span> suscriptores · 12 vídeos</div>
+  <div id="desc" class="abs">Casos que nadie ha sabido explicar. Cada semana, un hilo nuevo…</div>
+  <div id="subBtn" class="abs">
+    <svg id="bell" viewBox="0 0 24 24"><path fill="#f1f1f1" d="M12 22a2.5 2.5 0 0 0 2.45-2h-4.9A2.5 2.5 0 0 0 12 22zm7-6V11a7 7 0 0 0-5.5-6.84V3a1.5 1.5 0 0 0-3 0v1.16A7 7 0 0 0 5 11v5l-2 2v1h18v-1z"/></svg>
+    <span id="subTxt">Suscribirse</span><span id="chev">⌄</span>
+  </div>
+  <div id="menu" class="abs">
+    <div class="mi sel"><svg width="28" height="28" viewBox="0 0 24 24"><path fill="#f1f1f1" d="M12 22a2.5 2.5 0 0 0 2.45-2h-4.9A2.5 2.5 0 0 0 12 22zm7-6V11a7 7 0 0 0-5.5-6.84V3a1.5 1.5 0 0 0-3 0v1.16A7 7 0 0 0 5 11v5l-2 2v1h18v-1z"/></svg>Todas</div>
+    <div class="mi">Personalizadas</div>
+    <div class="mi">Ninguna</div>
+  </div>
+  <div id="tabs" class="abs"><span>Inicio</span><span class="act">Vídeos</span><span>Shorts</span><span>Listas</span><span>Publicaciones</span></div>
+  <div id="grid"></div>
+  <svg id="thread" class="abs" width="1920" height="2400"></svg>
+  <div id="bar" class="abs">
+    <div class="pill" id="likeP"><svg id="thumb" width="34" height="34" viewBox="0 0 24 24"><path id="thumbPath" fill="none" stroke="#f1f1f1" stroke-width="1.8" d="M7 10v11H3V10zm2 11h8.6a2 2 0 0 0 2-1.6l1.3-7A2 2 0 0 0 19 10h-5.5l.9-4.3a1.6 1.6 0 0 0-2.9-1.2L9 9.6V21z"/></svg><span id="likes">1,2 mil</span></div>
+    <div class="pill"><svg width="34" height="34" viewBox="0 0 24 24" style="transform:rotate(180deg)"><path fill="none" stroke="#f1f1f1" stroke-width="1.8" d="M7 10v11H3V10zm2 11h8.6a2 2 0 0 0 2-1.6l1.3-7A2 2 0 0 0 19 10h-5.5l.9-4.3a1.6 1.6 0 0 0-2.9-1.2L9 9.6V21z"/></svg></div>
+    <div class="pill">💬 Comentar</div>
+  </div>
+  <div id="cmts" class="abs"></div>
+</div>
+</div></div><div id="ripple"></div>
+<svg id="cursor" viewBox="0 0 24 24"><path d="M4 2l15 11-6.5 1 3.8 7.5-2.8 1.4-3.8-7.6L4 20z" fill="#fff" stroke="#000" stroke-width="1.4" stroke-linejoin="round"/></svg>
+<div id="vig"></div><div id="fade"></div>
+<script>
+const V=[
+ ['v1','Descubrí una secta muy extraña...','50 visualizaciones · hace 1 día','9:48'],
+ ['v2','Investigué la secta que intentó contactar con extraterrestres','83 visualizaciones · hace 5 días','10:46'],
+ ['v3','Este hombre creó una SECTA en España','56 visualizaciones · hace 8 días','11:36'],
+ ['v4','Esta secta quería provocar el FIN DEL MUNDO','84 visualizaciones · hace 12 días','14:04'],
+ ['v5','Los MATARON mientras DORMÍAN en su propia mansión | MARQUESES DE URQUIJO','104 visualizaciones · hace 2 semanas','11:56'],
+ ['v6','Esta llamada obligó a Estados Unidos a cambiar la ley','218 visualizaciones · hace 2 semanas','11:53'],
+ ['v7','Investigué la leyenda del hombre pez de España','1,7 mil visualizaciones · hace 3 semanas','11:31'],
+ ['v8','La desaparición que une al Vaticano con la Mafia','734 visualizaciones · hace 3 semanas','11:27'],
+ ['v9','NO acampes en este valle de Canadá','1,4 mil visualizaciones · hace 4 semanas','13:25'],
+ ['v10','¿Qué le ocurrió a Lourdes García Carreño?','974 visualizaciones · hace 1 mes','13:09'],
+ ['v11','La OSCURA verdad sobre la Vampira de Barcelona','456 visualizaciones · hace 1 mes','9:15'],
+ ['v12','El caso OVNI más misterioso de España','54 mil visualizaciones · hace 1 mes','11:19']];
+const G0X=80,G0Y=740,CW=410,GX=40,RH=370;
+const pos=i=>[G0X+(i%4)*(CW+GX),G0Y+Math.floor(i/4)*RH];
+const grid=document.getElementById('grid');
+V.forEach((v,i)=>{const [x,y]=pos(i);const d=document.createElement('div');d.className='card';d.id='c'+i;d.style.left=x+'px';d.style.top=y+'px';
+ d.innerHTML=`<div class="th" style="background-image:url(img/${v[0]}_t.jpg)"><span class="dur">${v[3]}</span></div><div class="tt">${v[1]}</div><div class="vw">${v[2]}</div>`;grid.appendChild(d)});
+// hilo rojo uniendo miniaturas (zigzag por filas)
+const order=[0,1,2,3,7,6,5,4,8,9,10,11];
+const pts=order.map(i=>{const [x,y]=pos(i);return [x+CW/2+(i%2?40:-40),y+40]});
+let dpath=`M${pts[0][0]},${pts[0][1]}`;for(let k=1;k<pts.length;k++){const a=pts[k-1],b=pts[k];dpath+=` Q${(a[0]+b[0])/2},${(a[1]+b[1])/2+55} ${b[0]},${b[1]}`}
+const th=document.getElementById('thread');
+th.innerHTML=`<defs><filter id="gl"><feGaussianBlur stdDeviation="4"/></filter></defs>
+<path id="tg" d="${dpath}" fill="none" stroke="#ff1f1f" stroke-width="10" opacity=".55" filter="url(#gl)"/>
+<path id="tp" d="${dpath}" fill="none" stroke="#e8141c" stroke-width="5" stroke-linecap="round"/>`+
+ pts.map((p,k)=>`<g class="pin" id="pin${k}" transform="translate(${p[0]},${p[1]})" opacity="0"><circle r="15" fill="#e3121b" stroke="#5a0000" stroke-width="2"/><circle cx="-5" cy="-5" r="5" fill="#fff" opacity=".7"/></g>`).join('');
+const tp=document.getElementById('tp'),tg=document.getElementById('tg');const TL=tp.getTotalLength();
+// comentarios
+const CM=[['L','#c0392b','@lucia_enigmas','Lo de Manises me dejó helada 😳'],['D','#2d6a8a','@dani_misterio','Mi teoría: era un experimento militar'],['M','#7a4bb3','@marta.hilo','Por favor, haced Bélmez 🙏']];
+const cm=document.getElementById('cmts');
+CM.forEach((c,k)=>{const e=document.createElement('div');e.className='cm';e.id='cm'+k;e.innerHTML=`<div class="cav" style="background:${c[1]}">${c[0]}</div><div><div class="cu">${c[2]}</div><div class="ct">${c[3]}</div></div>`;cm.appendChild(e)});
+
+// ---------- utilidades de tiempo ----------
+const cl=(x,a=0,b=1)=>Math.min(b,Math.max(a,x));
+const io=x=>x<.5?4*x*x*x:1-Math.pow(-2*x+2,3)/2;      // easeInOutCubic
+const ob=x=>{const c1=1.70158,c3=c1+1;return 1+c3*Math.pow(x-1,3)+c1*Math.pow(x-1,2)}; // easeOutBack
+const seg=(t,a,b)=>cl((t-a)/(b-a));
+const lerp=(a,b,k)=>a+(b-a)*k;
+// cámara: keyframes [t, cx, cy, s]
+const M=[12,0,0]; // Manises card index
+const [mx,my]=pos(11);
+const K=[[0,960,580,1.12],[0.6,960,545,1.0],[3.0,960,560,1.04],[3.5,620,470,1.45],[4.5,700,520,1.5],[6.4,700,560,1.42],[7.0,960,1180,0.92],[9.3,960,1230,0.95],[9.9,mx+CW/2-260,my+200,1.5],[13.4,mx+CW/2-250,my+215,1.56]];
+function camAt(t){let i=0;while(i<K.length-2&&t>K[i+1][0])i++;const a=K[i],b=K[i+1];const k=io(seg(t,a[0],b[0]));return [lerp(a[1],b[1],k),lerp(a[2],b[2],k),lerp(a[3],b[3],k)]}
+function toScreen([x,y],c){return [(x-c[0])*c[2]+960,(y-c[1])*c[2]+540]}
+// cursor (coordenadas de página): keyframes
+const btn=document.getElementById('subBtn');
+const SUBC=[345+130,560],BELLC=[345+60,560],LIKEC=[mx+60,my+376];
+const CK=[[0,1500,1000],[4.3,1200,760],[4.95,SUBC[0],SUBC[1]],[5.6,SUBC[0]-40,SUBC[1]+10],[5.95,BELLC[0],BELLC[1]],[6.6,BELLC[0]+30,BELLC[1]+40],[9.6,LIKEC[0]+260,LIKEC[1]+160],[10.65,LIKEC[0],LIKEC[1]],[13.4,LIKEC[0]+60,LIKEC[1]+90]];
+function curAt(t){let i=0;while(i<CK.length-2&&t>CK[i+1][0])i++;const a=CK[i],b=CK[i+1];const k=io(seg(t,a[0],b[0]));return [lerp(a[1],b[1],k),lerp(a[2],b[2],k)]}
+const CLICKS=[5.0,6.05,10.75];
+
+const TK=[[0,16,-22,-3],[0.9,9,-12,-1.5],[3.0,7,-8,-1],[3.6,5,10,1],[6.4,4,8,0.8],[7.1,18,-4,0],[9.3,15,4,0.5],[10.0,6,-12,-1],[13.4,5,-7,-0.6]];
+function tiltAt(t){let i=0;while(i<TK.length-2&&t>TK[i+1][0])i++;const a=TK[i],b=TK[i+1];const k=io(seg(t,a[0],b[0]));return [lerp(a[1],b[1],k),lerp(a[2],b[2],k),lerp(a[3],b[3],k)]}
+window.render=function(t){
+  const tl=tiltAt(t);const wob=Math.sin(t*1.3)*1.2;
+  document.getElementById('tilt').style.transform=`rotateX(${tl[0]+wob*0.5}deg) rotateY(${tl[1]+wob}deg) rotateZ(${tl[2]}deg)`;
+  const c=camAt(t);
+  document.getElementById('cam').style.transform=`translate(${960-c[0]*c[2]}px,${540-c[1]*c[2]}px) scale(${c[2]})`;
+  document.getElementById('fade').style.opacity=1-seg(t,0,0.45);
+  // anillo del avatar en "este es tu canal"
+  
+  // suscribirse
+  const on=t>=5.02;btn.classList.toggle('on',on);
+  document.getElementById('subTxt').textContent=on?'Suscrito':'Suscribirse';
+  btn.style.transform=`scale(${1-0.06*Math.exp(-Math.pow((t-5.0)/0.06,2))+ (on?0.04*Math.exp(-Math.pow((t-5.15)/0.12,2)):0)})`;
+  document.getElementById('subs').textContent=on?'121':'120';
+  // menú campana
+  const mn=document.getElementById('menu');const mk=seg(t,6.08,6.25)*(1-seg(t,6.9,7.1));
+  mn.style.opacity=mk;mn.style.transform=`translateY(${(1-mk)*-12}px)`;
+  const bell=document.getElementById('bell');const bk=t>6.05?Math.exp(-(t-6.05)*2.2)*Math.sin((t-6.05)*38):0;
+  bell.style.transform=`rotate(${bk*22}deg)`;
+  // hilo por las miniaturas
+  const hk=io(seg(t,6.9,9.2));
+  tp.style.strokeDasharray=TL;tp.style.strokeDashoffset=TL*(1-hk);tg.style.strokeDasharray=TL;tg.style.strokeDashoffset=TL*(1-hk);
+  pts.forEach((p,k)=>{const at=6.9+(k/(pts.length-1))*2.3;const pk=seg(t,at-0.05,at+0.2);const e=document.getElementById('pin'+k);e.setAttribute('opacity',pk);
+    e.setAttribute('transform',`translate(${p[0]},${p[1]}) scale(${ob(pk)})`)});
+  // tarjetas: pequeño pop cuando les llega el hilo
+  order.forEach((i,k)=>{const at=6.9+(k/(order.length-1))*2.3;const z=Math.exp(-Math.pow((t-at-0.12)/0.12,2));const ce=document.getElementById('c'+i);ce.style.transform=`scale(${1+0.04*z})`;ce.style.opacity=i===11?1:1-0.7*seg(t,9.6,10.1)});
+  th.style.opacity=1-0.7*seg(t,9.6,10.1);
+  // barra de like bajo Manises
+  const bar=document.getElementById('bar');const bk2=seg(t,9.7,10.1);
+  bar.style.opacity=bk2;bar.style.left=(mx-10)+'px';bar.style.top=(my+345+(1-bk2)*20)+'px';
+  const liked=t>=10.77;
+  document.getElementById('thumbPath').setAttribute('fill',liked?'#f1f1f1':'none');
+  document.getElementById('likes').textContent=liked?'1,2 mil':'1,2 mil';
+  document.getElementById('likeP').style.transform=`scale(${1+0.12*Math.exp(-Math.pow((t-10.85)/0.1,2))})`;
+  document.getElementById('likeP').style.background=liked?'#3a1414':'#272727';
+  // comentarios
+  [11.5,12.05,12.6].forEach((a,k)=>{const e=document.getElementById('cm'+k);const ck=seg(t,a,a+0.3);
+    e.style.opacity=ck;e.style.left=(mx-640-(1-ob(ck))*60)+'px';e.style.top=(my+10+k*120)+'px';});
+  // cursor (en pantalla)
+  const cp=toScreen(curAt(t),c);const cur=document.getElementById('cursor');
+  const cvis=seg(t,4.0,4.3)*(1-seg(t,13.0,13.4));
+  let press=0;CLICKS.forEach(a=>{press=Math.max(press,Math.exp(-Math.pow((t-a)/0.07,2)))});
+  cur.style.opacity=cvis;cur.style.transform=`translate(${cp[0]-6}px,${cp[1]-4}px) scale(${1-0.18*press})`;
+  const rp=document.getElementById('ripple');let rk2=-1;CLICKS.forEach(a=>{if(t>=a&&t<a+0.45)rk2=(t-a)/0.45});
+  if(rk2>=0){rp.style.opacity=(1-rk2)*cvis;const s=1+rk2*4;rp.style.transform=`translate(${cp[0]-10}px,${cp[1]-10}px) scale(${s})`}else rp.style.opacity=0;
+};
+window.render(0);
+</script></body></html>
