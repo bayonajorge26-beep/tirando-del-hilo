@@ -85,3 +85,10 @@ Escalada: luces en el cielo → restos físicos → cazas militares → el espac
 - Confirmar con Jorge el orden y los 5 casos.
 - Qué vídeo **ya publicado** va en el puente final (probablemente España Me Aterra… o Brasil Me Aterra…).
 - Que Jorge consiga los clips/recortes que quiera usar (yo no puedo descargarlos).
+
+## Borrador 1 del guion (13 dic)
+- Archivo: `docs/guiones/RusiaMeAterra_guion.txt`. ~4.050 palabras ≈ 26 min + CTA. Números y años en letras.
+- Puente final: «El caso OVNI más misterioso de España» (Manises, el más visto del canal), enlazado desde el general de Pereslavl.
+- Recurso «abstracto» propuesto: La Red como red física. Cada expediente es un nudo del mapa de Rusia; el hilo rojo los va uniendo, y en el cierre la red entera se ilumina con los ~300 nudos sin explicar.
+- Frases a vigilar en la voz: el chico que «desaparece» en Vorónezh y «el miedo les duró varios días» (están en estilo indirecto, pero pueden sonar dramáticas).
+- Voz: ~11.700 créditos de ElevenLabs (2,9/palabra). No se genera sin OK.
