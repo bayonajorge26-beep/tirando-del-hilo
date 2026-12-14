@@ -66,9 +66,12 @@ const SC=[
 {a:T(324),tr:'U',draw(g,t,lt){bgDark(g,t,'44,36,32');kick(g,'Así que, dos años después',W/2,150,lin(lt,0,.3),30);
   paperTxt(g,'EXPLICACIÓN PUBLICADA',[['La explicación oficial:',T(329)],['«Cambios físicos en la',T(341)],['parte alta de la atmósfera»',T(345)]],t,0,lin(t,T(329),T(329)+.4),{w:1200,h:520,dy:60});
   stamp(g,'VAGA',1500,800,-.1,lin(t,T(339),T(339)+.3),90);vign(g,.5)}},
-// 13 puente a España Me Aterra (Canarias)
-{a:T(351),tr:'Z',draw(g,t,lt){bgDark(g,t,'60,20,20');kick(g,'Si viste',W/2,H/2-180,lin(lt,0,.3),30);huge(g,'ESPAÑA ME ATERRA…',W/2,H/2-80,lin(lt,.05,.35),110,'#fff');cap(g,'Canarias · 1976','Los misiles de un submarino',W/2,H/2+40,lin(t,T(362),T(362)+.4),46,'center');
-  rocket(g,W/2+500,H+60,W/2+700,120,lin(t,T(368),T(372)+.5),40);vign(g,.5)}},
+// 13 puente a España Me Aterra: la miniatura del vídeo, como en YouTube
+{a:T(351),tr:'Z',draw(g,t,lt){bgDark(g,t,'52,22,22');const k=eo(lin(lt,0,.5));const w=lerp(820,900,lin(lt,0,8)),h=w*9/16,x=W/2-w/2,y=H/2-h/2-90+(1-k)*60;
+  kick(g,'Si viste',W/2,y-50,lin(lt,0,.3),28);g.save();g.globalAlpha=k;g.shadowColor='rgba(0,0,0,.7)';g.shadowBlur=50;g.shadowOffsetY=18;g.beginPath();g.roundRect(x,y,w,h,18);g.fillStyle='#111';g.fill();g.shadowColor='transparent';g.clip();
+  if(I.mini_espana){const im=I.mini_espana,sc=Math.max(w/im.width,h/im.height);g.drawImage(im,x+w/2-im.width*sc/2,y+h/2-im.height*sc/2,im.width*sc,im.height*sc)}g.restore();
+  if(k>0){g.save();g.globalAlpha=k;g.fillStyle='#fff';g.textBaseline='middle';g.textAlign='left';g.font=`800 40px ${MS}`;g.fillText('España Me Aterra…',x,y+h+48);g.font=`500 26px ${PO}`;g.fillStyle='#c9c9c9';g.fillText('Tirando del Hilo · Vídeos sobre 3 casos ovni sin explicación en España',x,y+h+96);g.restore()}
+  rbox(g,'Canarias: los misiles de un submarino',W/2,H-90,lin(t,T(362),T(362)+.4),46);vign(g,.45)}},
 // 14 a día de hoy
 {a:T(373),tr:'L',draw(g,t,lt){bg(g,'P5',1.02,1.12,.5,.45,lt,8);shade(g,.3);label(g,'A día de hoy',110,110,lin(t,T(373),T(373)+.4),40);
   cap(g,'Explicación del cohete','La más aceptada',W/2,H/2-60,lin(t,T(383),T(383)+.4),56,'center');label(g,'Hay quien la discute',W/2,H/2+110,lin(t,T(386),T(386)+.4),40,'center');vign(g,.6)}},

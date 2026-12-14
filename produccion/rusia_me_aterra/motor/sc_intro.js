@@ -9,7 +9,8 @@ const SC=[
 {a:0,tr:null,draw(g,t,lt){const v=bg(g,'I1',1.32,1.1,.6,.3,lt,4,lerp(16,0,eo(lin(lt,0,.5))));shade(g,.15);const [sx,sy]=v.P(.62,.22);glow(g,'G2',sx,sy,v.S(330)*(1+.05*Math.sin(t*5)),.55+.2*Math.sin(t*3));
   kick(g,'Unión Soviética',W/2,H/2+80,lin(t,.1,.5),28);title(g,'27 Septiembre 1989',W/2,H/2,lin(t,0,.35),96);vign(g,.6)}},
 // 1 globo 3D hasta Vorónezh
-{a:T(9),tr:'Z',draw(g,t,lt){seqDraw(g,'voro',t,T(9),T(17)+.2,120)}},
+{a:T(9),tr:'Z',draw(g,t,lt){const c=camLerp(cam(700,840,2.1,MW),cam(764,900,9,MW),lin(lt,.2,2.4));ruMap(g,c);const [px,py]=mpin(g,c,lin(lt,1.6,1.9),'voro');pulse(g,px,py,t,lin(lt,1.6,1.9));
+  kick(g,'Europa',W/2,150,lin(lt,0,.3)*(1-lin(lt,1.2,1.5)),28);cyr(g,'ВОРОНЕЖ','VORÓNEZH',px,py-110,lin(lt,1.7,2),lin(lt,1.9,2.4),80);kick(g,'Sur de Rusia',px,py+80,lin(t,T(14),T(14)+.3),28);vign(g,.5)}},
 // 2 la bola roja en la hierba
 {a:T(18),tr:'L',draw(g,t,lt){const v=bg(g,'I2',1.7,1.45,.43,.62,lt,4);shade(g,.1);const [bx,by]=v.P(.475,.6);glow(g,'G2',bx,by,v.S(280)*(1+.04*Math.sin(t*6)),.45);
   kick(g,'Unos chicos aseguran que',W/2,150,lin(lt,0,.3),26);rbox(g,'una bola roja se posó en la hierba',W/2,230,lin(t,T(22),T(22)+.4),54);

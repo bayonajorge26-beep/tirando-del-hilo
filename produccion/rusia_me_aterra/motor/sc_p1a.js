@@ -10,7 +10,9 @@ const SC=[
 {a:0,tr:null,draw(g,t,lt){bg(g,'P1',1.25,1.08,.5,.5,lt,3.5,lerp(12,0,eo(lin(lt,0,.5))));shade(g,.3);
   kick(g,'Expediente 1/5',W/2,H/2-110,lin(t,0,.3),30);title(g,'20 Septiembre 1977',W/2,H/2,lin(t,0,.35),96);stamp(g,'LA RED',W/2,H/2+170,-.05,lin(t,.3,.6),50);vign(g,.55)}},
 // 0b globo 3D hasta Petrozavodsk
-{a:T(9),tr:'Z',draw(g,t,lt){seqDraw(g,'petro',t,T(9),T(24),150);title(g,'Finlandia',380,820,lin(t,T(29),T(29)+.3),44)}},
+{a:T(9),tr:'Z',draw(g,t,lt){const c=camLerp(cam(740,840,2.4,MW),CAM_NW,lin(lt,.2,2.6));ruMap(g,c,{fi:lin(t,T(29),T(29)+.4)});const [px,py]=mpin(g,c,lin(lt,1.8,2.1),'petro');pulse(g,px,py,t,lin(lt,1.8,2.1));
+  cyr(g,'ПЕТРОЗАВОДСК','PETROZAVODSK',W/2,170,lin(lt,0,.3),lin(lt,.6,1.4),90);kick(g,'Noroeste de Rusia',W/2,250,lin(t,T(13),T(13)+.3),26);
+  cap(g,'Karelia','Lago Onega',px+50,py+30,lin(t,T(20),T(20)+.4),40);const [fx,fy]=c.P(662,792);title(g,'Finlandia',fx,fy,lin(t,T(29),T(29)+.4),48);vign(g,.5)}},
 // 1 las 4 de la madrugada
 {a:T(32),tr:'Z',draw(g,t,lt){bg(g,'P1',1.05,1.2,.45,.55,lt,14);shade(g,.2);
   huge(g,'04:00',W/2,H/2-60,lin(lt,0,.3),230,'#fff');kick(g,'de la madrugada',W/2,H/2+70,lin(lt,.1,.4),30);rbox(g,'la ciudad duerme, pero no toda',W/2,H/2+160,lin(t,T(40),T(40)+.4),52);vign(g,.6)}},

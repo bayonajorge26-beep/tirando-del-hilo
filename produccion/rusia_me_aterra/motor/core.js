@@ -10,7 +10,7 @@ const lerp=(a,b,t)=>a+(b-a)*t;
 const rnd=s=>{let x=Math.sin(s*127.1+311.7)*43758.5453;return x-Math.floor(x)};
 const step=(t,fps=10)=>Math.floor(t*fps)/fps;
 const I={};
-const load=n=>new Promise(r=>{const im=new Image();im.onload=()=>{I[n]=im;r()};im.src=IMGS[n]});
+const load=n=>new Promise(r=>{const im=new Image();im.onload=()=>{I[n]=im;r()};im.onerror=()=>r();im.src=IMGS[n]});
 const RED='#e3121b';
 // ---------------- helpers base
 function view(img,s,fx,fy){const k=Math.max(W/img.width,H/img.height)*s;const iw=img.width*k,ih=img.height*k;let x=W/2-fx*iw,y=H/2-fy*ih;x=Math.min(0,Math.max(W-iw,x));y=Math.min(0,Math.max(H-ih,y));return{k,x,y,iw,ih,P:(u,v)=>[x+u*iw,y+v*ih],S:px=>px*k}}
