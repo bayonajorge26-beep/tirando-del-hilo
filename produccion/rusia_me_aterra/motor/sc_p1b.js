@@ -6,7 +6,7 @@ function cycle(g,t,items){const cx=W/2,cy=H/2+30,R=330;items.forEach(([txt,ti],i
  cap(g,'',txt,x,y-30,k,40,'center');const nk=items[(i+1)%4][1];const ka=lin(t,nk-.5,nk);if(ka>0){const a2=a+Math.PI/2*eo(ka)*.8,a1=a+.25;g.save();g.strokeStyle='#fff';g.lineWidth=5;g.beginPath();g.ellipse(cx,cy,R,R*.78,0,a1,a1+(a2-a1));g.stroke();g.restore()}})}
 const SC=[
 // 0 alguien está escuchando: el teletipo real era una copia interceptada
-{a:0,tr:null,draw(g,t,lt){const im=I['fbis_petrozavodsk-1'];const z=eio(lin(t,T(9),T(16)));g.fillStyle='#0b0a09';g.fillRect(0,0,W,H);
+{a:0,tr:null,draw(g,t,lt){const im=I['fbis_petrozavodsk-1'];const z=eio(lin(t,T(9),T(16)));bgDark(g,t);
   if(z<1){g.save();g.globalAlpha=1-z;docZoom(g,im,.06,.6,.88,1);g.restore()}
   const d=docPage(g,im,lerp(W/2,640,z),H/2+lerp(300,40,z),lerp(1700,740,z),lerp(0,-.03,z),z,{redact:[.05,.06,.9,.07,lin(t,T(15),T(16))],box:[[.08,.6,.84,.3,lin(t,T(19),T(22))]]});
   stamp(g,'COPIA INTERCEPTADA',1390,420,.07,lin(t,T(16),T(16)+.3),48);serif(g,'alguien está escuchando',1390,620,76,lin(t,T(17),T(17)+.4));
@@ -18,11 +18,11 @@ const SC=[
   cap(g,'Moscú pregunta a','Academia de Ciencias',mx+60,my-140,lin(t,T(55),T(55)+.4),44);vign(g,.5)}},
 // 2 la respuesta de los científicos
 {a:T(58),tr:'Z',draw(g,t,lt){desktop(g,t);const w=win(g,330,150,1260,780,'ACADEMIA_DE_CIENCIAS_1977.doc',lin(t,T(58),T(58)+.35));
-  if(w){g.fillStyle='#efe6d2';g.fillRect(40,80,1180,660);g.fillStyle='#2a2420';g.font='34px SE';g.textAlign='left';g.textBaseline='middle';g.fillText('DICTAMEN',80,130);g.fillRect(80,155,360,3);g.font='46px SE';
-   if(t>T(69))g.fillText(tw('Fenómeno físico real',t,T(69)),110,300);if(t>T(75))g.fillText(tw('Hay que seguir estudiándolo',t,T(75)),110,420);w.done()}
+  if(w){g.fillStyle='#efe6d2';g.fillRect(40,80,1180,660);g.fillStyle='#2a2420';g.font='34px SE';g.textAlign='left';g.textBaseline='middle';g.fillText('DICTAMEN',80,130);g.fillRect(80,155,360,3);g.font='40px SE';g.fillText(tw('> ¿Qué pasó en Petrozavodsk?',t,T(58)+.3),110,240);g.font='46px SE';
+   if(t>T(69))g.fillText(tw('Fenómeno físico real',t,T(69)),110,360);if(t>T(75))g.fillText(tw('Hay que seguir estudiándolo',t,T(75)),110,470);w.done()}
   stamp(g,'NO ES UN BULO',1380,820,-.1,lin(t,T(72),T(72)+.3),56);scan(g,.06);vign(g,.5)}},
 // 3 1978: nace La Red
-{a:T(80),tr:'U',draw(g,t,lt){bg(g,'P6',1.04,1.2,.5,.6,lt,20);shade(g,.3);bigDate(g,'1978','',lin(t,T(84),T(84)+.35),lin(t,T(104)-.3,T(104)));
+{a:T(80),tr:'U',draw(g,t,lt){bg(g,'P6',1.04,1.2,.5,.6,lt,20);shade(g,.3);kick(g,'Y ahí empieza todo',W/2,H/2-140,lin(lt,0,.3)*(1-lin(t,T(104)-.3,T(104))),34);bigDate(g,'1978','',lin(t,T(84),T(84)+.35),lin(t,T(104)-.3,T(104)));
   cap(g,'Dirigen','Ministerio de Defensa',110,140,lin(t,T(107),T(107)+.4),44);cap(g,'','Academia de Ciencias',110,250,lin(t,T(112),T(112)+.4),44);
   ficha(g,'Yuli Plátov','Astrofísico\nAl frente del programa',1380,760,lin(t,T(121),T(121)+.4),{head:'DIRECTOR'});vign(g,.55)}},
 // 4 La Red cubre el país
@@ -34,7 +34,7 @@ const SC=[
 {a:T(158),tr:'L',draw(g,t,lt){bg(g,'P2',1.2,1.06,.5,.3,lt,10,3);shade(g,.45);const cx=W/2,cy=330;const k=lin(t,T(177),T(178)+.4);
   if(k>0){g.save();g.globalAlpha=k;g.strokeStyle=RED;g.lineWidth=4;const r=lerp(320,150,eo(k));g.beginPath();g.arc(cx,cy,r,0,7);g.moveTo(cx-r-60,cy);g.lineTo(cx-r+40,cy);g.moveTo(cx+r-40,cy);g.lineTo(cx+r+60,cy);g.moveTo(cx,cy-r-60);g.lineTo(cx,cy-r+40);g.moveTo(cx,cy+r-40);g.lineTo(cx,cy+r+60);g.stroke();g.restore()}
   serif(g,'«Lo que no se entiende…',W/2,760,74,lin(t,T(168),T(168)+.4));cap(g,'',' Posible objetivo ',W/2,840,lin(t,T(178),T(178)+.4),46,'center');cap(g,'',' o posible enemigo »',W/2,940,lin(t,T(182),T(182)+.4),46,'center');
-  label(g,'Yuli Plátov',110,110,lin(t,T(158),T(158)+.4),36);vign(g,.55)}},
+  kick(g,'Plátov lo explicó años después',W/2,120,lin(lt,0,.3),28);title(g,'Yuli Plátov',W/2,200,lin(lt,.05,.35),56);vign(g,.55)}},
 // 6 aquí toca ser honestos: Oberg
 {a:T(184),tr:'Z',draw(g,t,lt){const k=lin(t,T(184),T(187));bg(g,'P2',1.06,1.1,.5,.4,lt,8,2);coldGrade(g,k);shade(g,.4);cracks(g,lin(t,T(185),T(188)),3);
   bigT(g,'AQUÍ TOCA SER HONESTOS',200,lin(t,T(184),T(184)+.3)*(1-lin(t,T(193),T(193)+.3)),74);
@@ -50,12 +50,12 @@ const SC=[
 // 8 Kosmos-955
 {a:T(232),tr:'Z',draw(g,t,lt){bg(g,'P7',1.04,1.2,.6,.5,lt,10);shade(g,.1);cap(g,'Satélite','Kosmos-955',120,140,lin(t,T(236),T(236)+.4),56);stamp(g,'DESPEGUE 03:58',1500,900,-.05,lin(t,T(233),T(233)+.3),48);vign(g,.55)}},
 // 9 los gases forman una medusa
-{a:T(241),tr:'U',draw(g,t,lt){sky(g,'#02040a','#0a1424');const k=lin(t,T(241),T(252));rocket(g,W/2-200,H+40,W/2+60,260,k,46);
-  const km=eo(lin(t,T(253),T(262)+.6));glow(g,'G1',W/2+60,330,lerp(200,1200,km),km);label(g,'Gases del cohete a gran altura',W/2,960,lin(t,T(244),T(244)+.4),40,'center');
+{a:T(241),tr:'U',draw(g,t,lt){bgBlur(g,'P7',lt,18,.65);const k=lin(t,T(241),T(252));rocket(g,W/2-200,H+40,W/2+60,260,k,46);
+  const km=eo(lin(t,T(253),T(262)+.6));glow(g,'G1',W/2+60,330,lerp(200,1200,km),km);kick(g,'Los gases del cohete',W/2,900,lin(lt,0,.3),30);rbox(g,'a muchísima altura y en plena noche',W/2,980,lin(t,T(245),T(245)+.4),50);
   stamp(g,'VERSIÓN OFICIAL',1480,200,.08,lin(t,T(265),T(265)+.3),56);vign(g,.45)}},
 // 10 Krat, Púlkovo, 1977
-{a:T(273),tr:'L',draw(g,t,lt){desktop(g,t);ficha(g,'Vladímir Krat','Astrónomo\nObservatorio de Púlkovo',620,450,lin(t,T(286),T(286)+.4),{head:'1977'});
-  paperTxt(g,'PRENSA SOVIÉTICA · 1977',[['¿Un cohete?',T(301)],['¿Un satélite cayendo?',T(303)]],t,0,lin(t,T(296),T(296)+.4),{w:760,h:420,dx:0,dy:180,rot:.03});
+{a:T(273),tr:'L',draw(g,t,lt){desktop(g,t);ficha(g,'Vladímir Krat','Astrónomo\nObservatorio de Púlkovo',700,330,lin(t,T(286),T(286)+.4),{head:'1977'});
+  paperTxt(g,'PRENSA SOVIÉTICA · 1977',[['¿Un cohete?',T(301)],['¿Un satélite cayendo?',T(303)]],t,0,lin(t,T(296),T(296)+.4),{w:760,h:380,dx:0,dy:250,rot:.03});
   label(g,'No era una idea nueva',W/2,120,lin(t,T(274),T(274)+.4),40,'center');vign(g,.5)}},
 // 11 Plesetsk oficialmente no existía
 {a:T(308),tr:'Z',draw(g,t,lt){const c=cam(741,781,15,MW);ruMap(g,c,{ra:.9});coldGrade(g,.35);mpin(g,c,1,'petro');const ke=lin(t,T(320),T(323));const [qx,qy]=c.P(...MW.plesetsk);
@@ -63,18 +63,17 @@ const SC=[
   if(ke>0){g.fillStyle='#050505';g.fillRect(qx-170,qy+40,340*eo(ke),70)}stamp(g,'NO EXISTE',qx,qy-120,-.08,lin(t,T(322),T(322)+.3),70);
   label(g,'Nadie podía decir de qué cohete se trataba',W/2,960,lin(t,T(310),T(310)+.4),38,'center');vign(g,.5)}},
 // 12 la explicación vaga
-{a:T(324),tr:'U',draw(g,t,lt){g.fillStyle='#100b09';g.fillRect(0,0,W,H);bigDate(g,'1979','',lin(t,T(326),T(326)+.3),lin(t,T(329),T(329)+.3),200);
-  paperTxt(g,'EXPLICACIÓN PUBLICADA',[['«Cambios físicos en la',T(341)],['parte alta de la atmósfera»',T(345)]],t,0,lin(t,T(329),T(329)+.4),{w:1200,h:420,dy:60});
+{a:T(324),tr:'U',draw(g,t,lt){bgDark(g,t,'44,36,32');kick(g,'Así que, dos años después',W/2,150,lin(lt,0,.3),30);
+  paperTxt(g,'EXPLICACIÓN PUBLICADA',[['La explicación oficial:',T(329)],['«Cambios físicos en la',T(341)],['parte alta de la atmósfera»',T(345)]],t,0,lin(t,T(329),T(329)+.4),{w:1200,h:520,dy:60});
   stamp(g,'VAGA',1500,800,-.1,lin(t,T(339),T(339)+.3),90);vign(g,.5)}},
 // 13 puente a España Me Aterra (Canarias)
-{a:T(351),tr:'Z',draw(g,t,lt){g.fillStyle='#070303';g.fillRect(0,0,W,H);const gr=g.createRadialGradient(W/2,H/2,50,W/2,H/2,900);gr.addColorStop(0,'rgba(120,10,10,.45)');gr.addColorStop(1,'rgba(0,0,0,0)');g.fillStyle=gr;g.fillRect(0,0,W,H);
-  bigT(g,'ESPAÑA ME ATERRA…',H/2-80,lin(t,T(354),T(354)+.4),110,'#fff');cap(g,'Canarias · 1976','Los misiles de un submarino',W/2,H/2+40,lin(t,T(362),T(362)+.4),46,'center');
+{a:T(351),tr:'Z',draw(g,t,lt){bgDark(g,t,'60,20,20');kick(g,'Si viste',W/2,H/2-180,lin(lt,0,.3),30);huge(g,'ESPAÑA ME ATERRA…',W/2,H/2-80,lin(lt,.05,.35),110,'#fff');cap(g,'Canarias · 1976','Los misiles de un submarino',W/2,H/2+40,lin(t,T(362),T(362)+.4),46,'center');
   rocket(g,W/2+500,H+60,W/2+700,120,lin(t,T(368),T(372)+.5),40);vign(g,.5)}},
 // 14 a día de hoy
 {a:T(373),tr:'L',draw(g,t,lt){bg(g,'P5',1.02,1.12,.5,.45,lt,8);shade(g,.3);label(g,'A día de hoy',110,110,lin(t,T(373),T(373)+.4),40);
   cap(g,'Explicación del cohete','La más aceptada',W/2,H/2-60,lin(t,T(383),T(383)+.4),56,'center');label(g,'Hay quien la discute',W/2,H/2+110,lin(t,T(386),T(386)+.4),40,'center');vign(g,.6)}},
 // 15 la paradoja
-{a:T(390),tr:'Z',draw(g,t,lt){g.fillStyle='#0a0808';g.fillRect(0,0,W,H);bigT(g,'LA PARADOJA',110,lin(t,T(399),T(399)+.3),70);
+{a:T(390),tr:'Z',draw(g,t,lt){bgDark(g,t);kick(g,'Lo que no se puede negar',W/2,90,lin(lt,0,.3),26);title(g,'la paradoja',W/2,160,lin(lt,.05,.35),70);
   cycle(g,t,[['Lanzamiento secreto',T(401)],['Programa secreto',T(408)],['Investiga luces',T(412)],['Sus propios cohetes',T(419)]]);vign(g,.5)}},
 // 16 solo miraron al cielo
 {a:T(422),tr:'U',draw(g,t,lt){bg(g,'P3',1.04,1.14,.5,.4,lt,8);shade(g,.2);serif(g,'solo miró al cielo',W/2,980,96,lin(t,T(426),T(426)+.4));vign(g,.55)}},
