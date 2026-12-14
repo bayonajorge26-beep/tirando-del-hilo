@@ -1,3 +1,4 @@
+{const _a=CanvasRenderingContext2D.prototype.arc;CanvasRenderingContext2D.prototype.arc=function(x,y,r,...o){return _a.call(this,x,y,Math.max(0,r),...o)};}
 // Motor base copiado de lib/espana_me_aterra (talavera.html) + piezas nuevas de Rusia en piezas.js
 const W=1920,H=1080,C=document.getElementById('c'),G=C.getContext('2d');
 const T=i=>WD[i][1],TE=i=>WD[i][2];
