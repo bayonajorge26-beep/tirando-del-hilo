@@ -20,3 +20,6 @@ shorts/plantilla_papercut/snd
 shorts/plantilla_papercut/node_modules
 lib/vox-canvas/fonts
 skills-lock.json
+
+# fotogramas del globo 3D (se regeneran con motor/cfg_*.json)
+produccion/*/globo/
