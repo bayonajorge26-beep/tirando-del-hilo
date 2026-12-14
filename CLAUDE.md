@@ -25,7 +25,7 @@ Responde siempre en **castellano, informal y directo**. Si Jorge se equivoca, d�
 - **No recortes imágenes**: Jorge pasa PNG con fondo transparente. Si un PNG viene en hoja con varios objetos, sepáralos por componentes del alfa sin tocar el borde.
 - **Herramientas de pago**: di herramienta, modelo y coste y espera su OK (vidIQ analytics ≈ 5 créditos por llamada; HeyGen; Higgsfield).
 - **ElevenLabs solo para Tirando del Hilo.** Voz «YT Hilo» `8PixTgLDQzLX6ILnZvkZ`, modelo eleven_v4, una sola toma, etiqueta única `[calm, steady documentary narration]`, números y años con letras. No regeneres para «probar». La transcripción Scribe también cuesta créditos: úsala solo para los tiempos por palabra.
-- **Sonido**: los efectos son un acompañante muy bajo, solo los whooshes reales de Jorge; nada sintético, **nunca el riser**. Vídeos largos SIN música (la pone Jorge). En Shorts, música aprobada flojita (≈ -30 LUFS, ducking bajo la voz). Master -14 LUFS en Shorts, -16 en largos.
+- **Sonido**: los efectos son un acompañante muy bajo, solo los whooshes reales de Jorge; nada sintético, **nunca el riser**. Vídeos largos (desde Rusia, dic 2026): música de fondo y ambientes muy bajos que solo acompañen (música ≈ -28 dB con ducking bajo la voz, ambientes más bajos aún), con créditos en la descripción; ver `produccion/rusia_me_aterra/motor/mezcla.py`. En Shorts, música aprobada flojita (≈ -30 LUFS, ducking bajo la voz). Master -14 LUFS en Shorts, -16 en largos.
 - **Prompts de imagen**: en inglés, un único bloque de código por prompt y con «Avoid:» dentro del mismo bloque.
 - **Vídeo IA**: no. Todo son imágenes fijas animadas por código.
 
