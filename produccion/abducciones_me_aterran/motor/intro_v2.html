@@ -1,0 +1,18 @@
+<!doctype html><html><head><meta charset="utf-8"><style>
+@font-face{font-family:Slab;font-weight:800;src:url(fonts/roboto-slab-latin-800-normal.woff2)}
+@font-face{font-family:SE;src:url(fonts/special-elite-latin-400-normal.woff2)}
+@font-face{font-family:Osw;font-weight:700;src:url(fonts/oswald-latin-700-normal.woff2)}
+@font-face{font-family:PF;font-style:italic;src:url(fonts/playfair-display-latin-400-italic.woff2)}
+@font-face{font-family:Mont;font-weight:800;src:url(fonts/montserrat-latin-800-normal.woff2)}
+@font-face{font-family:Mont;font-weight:800;src:url(fonts/montserrat-cyrillic-800-normal.woff2);unicode-range:U+0400-045F}
+@font-face{font-family:Mont;font-weight:900;src:url(fonts/montserrat-latin-900-normal.woff2)}
+@font-face{font-family:Pop;font-weight:600;src:url(fonts/poppins-latin-600-normal.woff2)}
+@font-face{font-family:Pop;font-weight:500;src:url(fonts/poppins-latin-500-normal.woff2)}
+html,body{margin:0;background:#000;overflow:hidden}canvas{display:block}
+</style></head><body><canvas id="c" width="1920" height="1080"></canvas>
+<script>const WD=[];const SEQS=[];</script><script src="mapru.js"></script><script src="mapnw.js"></script><script src="mapmundi.js"></script>
+<script>const IMGS={};const im=(k,p)=>IMGS[k]=p;
+Object.entries({F1:'F1_dormitorio',F2:'F2_nave',F3:'F3_noche',U:'P6_ovni',FL:'P7_flotando',S1:'P3_ser1',S2:'P3_ser2',S3:'P3_ser3',SIL:'P1_silueta',A1:'P5_foto1',A2:'P5_foto2',A3:'P5_foto3',A4:'P5_foto4',A5:'P5_foto5'}).forEach(([k,f])=>im(k,'../img/'+f+'.png'));
+</script>
+<script src="core.js"></script><script src="piezas.js"></script><script src="estilo.js"></script><script src="sc_intro.js"></script>
+</body></html>
