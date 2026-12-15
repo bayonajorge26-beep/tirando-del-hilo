@@ -106,3 +106,4 @@ function mapDraw(g,t,lt,m,s){
  const [px,py]=MWP[m.k];const c=wLerp(m.from?wcam(...m.from):WIDE,wcam(px,py-30/m.s,m.s),lin(lt,.1,2.4));worldMap(g,c,{[m.id]:lin(lt,.6,1.2)});
  const [x,y]=c.P(px,py);pinC(g,x,y,lin(lt,2,2.3));pulse(g,x,y,t,lin(lt,2,2.3));
  title(g,m.name,W/2,150,lin(lt,2.1,2.5),88);if(m.sub)kick(g,m.sub,W/2,240,lin(lt,2.4,2.7),28)}
+function tvStatic(g,x,y,w,h,t,a=1){if(a<=0)return;g.save();g.globalAlpha=a;g.beginPath();g.rect(x,y,w,h);g.clip();g.fillStyle='#111';g.fillRect(x,y,w,h);const f=Math.floor(t*30);for(let i=0;i<260;i++){const v=Math.floor(rnd(i*1.3+f*7.7)*255);g.fillStyle=`rgb(${v},${v},${v})`;g.fillRect(x+rnd(i*2.1+f)*w,y+rnd(i*4.3+f*3)*h,6+rnd(i)*20,3)}g.fillStyle='rgba(255,255,255,.12)';g.fillRect(x,y+((t*200)%h),w,8);g.restore()}
