@@ -38,4 +38,10 @@ Fuentes escritas:
 - «How much of a famed 1976 UFO abduction is true?», Bangor Daily News / The County (septiembre de 2016), declaraciones de Chuck Rak: https://thecounty.me/2016/09/28/caribou/how-much-of-a-famed-ufo-abduction-is-true/
 - Prensa británica sobre la muerte de Zigmund Adamski (1980) y el caso Godfrey.
 
-Recuerda marcar en YouTube: «contenido alterado o sintético» (imágenes de ilustración).
+## Ajustes en YouTube Studio
+- Título: Las Abducciones Me Aterran…
+- Programar: miércoles 30 de diciembre de 2026, 17:00 (hora de España). Subir como privado con «Programar».
+- Contenido alterado o sintético: SÍ (imágenes de ilustración).
+- No es contenido para niños.
+- Categoría: Entretenimiento.
+- Pantalla final: hacia «Rusia Me Aterra…» y botón de suscribirse.
