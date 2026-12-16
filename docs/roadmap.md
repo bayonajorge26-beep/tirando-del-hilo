@@ -8,7 +8,7 @@ Subidas: **miércoles y sábado a las 17:00** (hora de España). Shorts: días s
 | Sáb 19 dic | (ya programado) | ✅ |
 | Mié 23 dic | Brasil Me Aterra… (Colares 1977 · noche oficial de los ovnis 1986 · Varginha 1996) | ✅ Programado |
 | Sáb 26 dic | Australia Me Aterra… | ⏳ Miniatura hecha (`assets/miniaturas_referencia/australia_me_aterra.png`), falta guion |
-| Mié 30 dic | Las Abducciones Me Aterran… (Andreasson, Allagash, Schirmer) | Pendiente. Miniatura: criatura + haz de luz con persona flotando. Ojo: Andreasson es de Massachusetts (choca con el 20 ene) |
+| Mié 30 dic | Las Abducciones Me Aterran… (Andreasson, Allagash, Schirmer) | Montado (26:33), programar 17:00. Miniatura: criatura + haz de luz con persona flotando. Ojo: Andreasson es de Massachusetts (choca con el 20 ene) |
 | Sáb 2 ene | Rusia Me Aterra… (Petrozavodsk 1977 · «La Red» soviética · Vorónezh 1989) | ⏳ Miniatura hecha. Descartado Kyshtym/Alyoshenka (probable bebé con malformaciones) |
 | Mié 6 ene | Algo le persiguió toda la noche… | Pendiente |
 | Sáb 9 ene | Italia Me Aterra… | Pendiente |
