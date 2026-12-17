@@ -1,0 +1,24 @@
+// 02b_rosedale · generado automáticamente a partir de la voz
+S('y luego esta',{bg:['R5',1.05,1.3,0.4,0.55],shade:.2,el:[['r','Los cuarenta y cinco mil litros',W/2,930,'los cuarenta y',54]]});
+S('en el fondo',{blur:['R6',14,.6],el:[['t','En el fondo queda un montón de barro',W/2,H/2-30,0,60]]});
+S('para que te',{bg:['R7',1.3,1.05,0.5,0.65],shade:.2,el:[['r','Para que te hagas una idea, vaciar ese',W/2,930,0,54],['p','G13',W-420,1040,.5,520,{from:'r'}]]});
+S('esa noche se',{dark:'36,28,28',el:[['k','Esa noche se',W/2,H/2-90,0,30],['r','Esa noche se vació en menos de una',W/2,H/2+20,0,62]]});
+S('al dia siguiente',{bg:['R2',1.1,1.4,0.6,0.5],shade:.2,el:[['r','Al día siguiente, primero de octubre, el periódico',W/2,930,0,54]]});
+S('y blackwell no',{blur:['R4',14,.6],el:[['t','Y Blackwell no fue el único que vio',W/2,H/2-30,0,60]]});
+S('es decir justo',{bg:['R5',1.3,1.05,0.5,0.5],shade:.2,el:[['r','Es decir, justo hacia la finca y justo',W/2,930,0,54]]});
+S('en los dias',{bg:['R6',1.3,1.05,0.45,0.4],shade:.2,el:[['r','En los días siguientes, Blackwell se pone malo',W/2,930,0,54],['p','G13',W-420,1040,.5,520,{from:'r'}]]});
+S('le dura una',{bg:['R7',1.4,1.1,0.5,0.5],shade:.2,el:[['r','Le dura una semana larga',W/2,930,0,54]]});
+S('y las vacas',{blur:['R3',14,.6],el:[['t','Pasan días hasta que consiguen reunirlas',W/2,H/2-30,'pasan dias hasta',60]]});
+S('investigadores de ovnis',{bg:['R2',1.1,1.4,0.5,0.65],shade:.2,el:[['r','Investigadores de ovnis de toda Australia van a',W/2,930,0,54]]});
+S('tres meses despues',{dark:'36,28,28',el:[['k','Tres meses después,',W/2,H/2-90,0,30],['r','Tres meses después, el anillo sigue ahí, como',W/2,H/2+20,0,62]]});
+S('toca ser honestos',{bg:['R5',1.1,1.4,0.6,0.5],shade:.2,el:[['r','Los análisis del suelo no dieron nada concluyente',W/2,930,'los analisis del',54],['p','G7',W-420,1040,.5,520,{from:'r'}]]});
+S('ni radiacion extrana',{blur:['R6',14,.6],el:[['t','Ni radiación extraña ni ningún material desconocido',W/2,H/2-30,0,60]]});
+S('y del testigo',{bg:['R7',1.05,1.3,0.6,0.5],shade:.2,el:[['r','Y del testigo principal, que es casi siempre',W/2,930,0,54]]});
+S('los investigadores de',{bg:['R3',1.4,1.1,0.4,0.55],shade:.2,el:[['r','Los investigadores de la época que le entrevistaron',W/2,930,0,54]]});
+S('segun la prensa',{bg:['R2',1.4,1.1,0.45,0.4],shade:.2,el:[['r','Según la prensa local, lo que ganó fueron',W/2,930,0,54],['s','SEGÚN LA PRENSA LOCAL',1470,300,'segun la prensa local',40,{rot:.05}]]});
+S('a dia de',{blur:['R4',14,.6],el:[['t','A día de hoy, Rosedale aparece en casi',W/2,H/2-30,0,60]]});
+S('y en los',{bg:['R5',1.3,1.05,0.5,0.5],shade:.2,el:[['r','Y en los meses siguientes, en otras granjas',W/2,930,0,54]]});
+S('en rosedale el',{dark:'36,28,28',el:[['k','En Rosedale el',W/2,H/2-90,0,30],['r','En Rosedale el testigo principal era un hombre',W/2,H/2+20,0,62]]});
+S('pero catorce anos',{bg:['R7',1.4,1.1,0.6,0.5],shade:.2,el:[['r','Pero catorce años antes, en un barrio de',W/2,930,0,54]]});
+S('a las diez',{blur:['R3',14,.6],el:[['t','A las diez de la mañana',W/2,H/2-30,0,60]]});
+const SC=BUILD();

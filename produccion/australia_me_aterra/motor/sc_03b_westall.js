@@ -1,0 +1,24 @@
+// 03b_westall · generado automáticamente a partir de la voz
+S('al dia siguiente',{bg:['W6',1.05,1.3,0.5,0.65],shade:.2,el:[['r','Al día siguiente, la zona está acordonada',W/2,930,0,54]]});
+S('y una semana',{blur:['W7',14,.6],el:[['t','Y una semana después, el círculo ya no',W/2,H/2-30,0,60]]});
+S('y ahora lo',{bg:['W8',1.05,1.3,0.6,0.5],shade:.2,el:[['r','Y ahora, lo de las pruebas',W/2,930,0,54],['p','G12',W-420,1040,.5,520,{from:'r'}]]});
+S('hoy esa grabacion',{dark:'28,28,32',el:[['k','Hoy, esa grabación',W/2,H/2-90,0,30],['r','Hoy, esa grabación no aparece en los archivos',W/2,H/2+20,0,62]]});
+S('un grupo de',{bg:['W6_alt',1.3,1.05,0.4,0.55],shade:.2,el:[['r','Un grupo de investigadores de ovnis fue el',W/2,930,0,54]]});
+S('esa asociacion dice',{blur:['W7_alt',14,.6],el:[['t','Esa asociación dice hoy que no encuentra ni',W/2,H/2-30,0,60]]});
+S('y cuando periodistas',{bg:['W6',1.4,1.1,0.5,0.5],shade:.2,el:[['r','Y cuando periodistas y científicos preguntaron, el colegio',W/2,930,0,54]]});
+S('piensalo asi es',{bg:['W7',1.05,1.3,0.5,0.65],shade:.2,el:[['r','Piénsalo así: es como si cientos de personas',W/2,930,0,54],['p','G12',W-420,1040,.5,520,{from:'r'}]]});
+S('toca mirar la',{bg:['W8',1.1,1.4,0.5,0.5],shade:.2,el:[['r','Toca mirar la otra cara',W/2,930,0,54]]});
+S('entre mil novecientos',{blur:['W5_alt',14,.6],el:[['t','Entre mil novecientos sesenta y uno y mil',W/2,H/2-30,0,60]]});
+S('uno de esos',{bg:['W6_alt',1.05,1.3,0.6,0.5],shade:.2,el:[['r','Uno de esos globos, con su carga, pudo',W/2,930,0,54]]});
+S('y eso explicaria',{dark:'36,28,28',el:[['k','Y eso explicaría',W/2,H/2-90,0,30],['r','Y eso explicaría a la vez el objeto',W/2,H/2+20,0,62]]});
+S('otros proponen un',{bg:['W6',1.1,1.4,0.5,0.65],shade:.2,el:[['r','Otros proponen un señuelo de tela de los',W/2,930,0,54],['p','G12',W-420,1040,.5,520,{from:'r'}]]});
+S('y hay quien',{blur:['W7',14,.6],el:[['t','Y hay quien recuerda que, con los años',W/2,H/2-30,0,60]]});
+S('pero ni el',{bg:['W8',1.05,1.3,0.5,0.65],shade:.2,el:[['r','Pero ni el globo explica bien por qué',W/2,930,0,54]]});
+S('a dia de',{bg:['W5_alt',1.3,1.05,0.5,0.5],shade:.2,el:[['r','A día de hoy, Westall es el avistamiento',W/2,930,0,54]]});
+S('los testigos ya',{bg:['W6_alt',1.3,1.05,0.45,0.4],shade:.2,el:[['r','Los testigos, ya mayores, se reúnen cada pocos',W/2,930,0,54]]});
+S('en el sitio',{blur:['W7_alt',14,.6],el:[['t','En el sitio donde estaba el círculo hay',W/2,H/2-30,0,60]]});
+S('y en dos',{bg:['W6',1.3,1.05,0.5,0.5],shade:.2,el:[['r','Y en dos mil veintiséis, sesenta años después',W/2,930,0,54]]});
+S('en westall cientos',{dark:'28,28,32',el:[['k','En Westall, cientos',W/2,H/2-90,0,30],['r','Pero nadie vio a quién iba dentro',W/2,H/2+20,'pero nadie vio',62]]});
+S('para eso hay',{bg:['W8',1.1,1.4,0.5,0.65],shade:.2,el:[['r','Para eso hay que irse siete años más',W/2,930,0,54]]});
+S('y vieron a',{blur:['W5_alt',14,.6],el:[['t','y vieron a su tripulación',W/2,H/2-30,0,60]]});
+const SC=BUILD();

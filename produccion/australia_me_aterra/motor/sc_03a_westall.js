@@ -1,0 +1,27 @@
+// 03a_westall · generado automáticamente a partir de la voz
+S(0,{tr:null,pre(g,t,lt){expCard(g,t,lt,3,'Westall','Melbourne, Australia','1966')}});
+S('seis de abril',{bg:['W1',1.3,1.05,0.5,0.5],shade:.2,el:[['r','Seis de abril de mil novecientos sesenta y',W/2,930,0,54]]});
+S('son las diez',{blur:['W2',14,.6],el:[['t','Son las diez y cuarto de la mañana',W/2,H/2-30,0,60]]});
+S('al otro lado',{bg:['W3',1.1,1.4,0.5,0.65],shade:.2,el:[['r','Al otro lado de la valla hay descampados',W/2,930,0,54],['p','G20',W-420,1040,.5,520,{from:'r'}]]});
+S('una profesora jeanette',{dark:'36,28,28',el:[['k','Una profesora, Jeanette',W/2,H/2-90,0,30],['r','Una profesora, Jeanette Muir, es probablemente la primera',W/2,H/2+20,0,62]]});
+S('algo cruza el',{bg:['W5',1.3,1.05,0.5,0.5],shade:.2,el:[['r','Algo cruza el cielo, bajo y en silencio',W/2,930,0,54]]});
+S('segun los testigos',{blur:['W6',14,.6],el:[['t','Según los testigos, es un objeto plateado o',W/2,H/2-30,0,60],['s','SEGÚN LOS TESTIGOS',1470,300,'segun los testigos es',40,{rot:.05}]]});
+S('del tamano de',{bg:['W1',1.1,1.4,0.5,0.5],shade:.2,el:[['r','Del tamaño de uno o dos coches',W/2,930,0,54]]});
+S('no hace ningun',{bg:['W2',1.3,1.05,0.5,0.5],shade:.2,el:[['r','No hace ningún ruido',W/2,930,0,54],['p','G19',W-420,1040,.5,520,{from:'r'}]]});
+S('y entonces aparecen',{bg:['W3',1.4,1.1,0.5,0.65],shade:.2,el:[['r','Y entonces aparecen las avionetas',W/2,930,0,54],['s','SEGÚN VARIOS TESTIGOS',1470,300,'segun varios testigos',40,{rot:.05}]]});
+S('no lo consiguen',{blur:['W4',14,.6],el:[['t','No lo consiguen',W/2,H/2-30,0,60]]});
+S('para entonces la',{bg:['W5',1.4,1.1,0.4,0.55],shade:.2,el:[['r','Para entonces, la noticia ha corrido por todo',W/2,930,0,54]]});
+S('esto no es',{dark:'36,28,28',el:[['k','Esto no es',W/2,H/2-90,0,30],['r','Es un colegio entero, a plena luz del',W/2,H/2+20,'es un colegio',62]]});
+S('el objeto baja',{bg:['W1',1.3,1.05,0.45,0.4],shade:.2,el:[['r','El objeto baja y desaparece detrás de los',W/2,930,0,54],['p','G12',W-420,1040,.5,520,{from:'r'}]]});
+S('algunos alumnos saltan',{blur:['W2',14,.6],el:[['t','Algunos alumnos saltan la valla y corren hacia',W/2,H/2-30,0,60]]});
+S('en la hierba',{bg:['W3',1.05,1.3,0.5,0.5],shade:.2,el:[['r','En la hierba hay un círculo aplastado, con',W/2,930,0,54]]});
+S('segun algunos testigos',{bg:['W4',1.1,1.4,0.5,0.5],shade:.2,el:[['r','Y alrededor, ninguna huella',W/2,930,'y alrededor ninguna',54],['s','SEGÚN ALGUNOS TESTIGOS',1470,300,'segun algunos testigos con',40,{rot:.05}]]});
+S('ni de ruedas',{bg:['W5',1.1,1.4,0.45,0.4],shade:.2,el:[['r','Ni de ruedas, ni de animales, ni de',W/2,930,0,54]]});
+S('un profesor de',{blur:['W6',14,.6],el:[['t','Un profesor de ciencias, Andrew Greenwood, salió a',W/2,H/2-30,0,60]]});
+S('hasta aqui un',{bg:['W1',1.3,1.05,0.5,0.65],shade:.2,el:[['r','Hasta aquí, un avistamiento masivo',W/2,930,0,54]]});
+S('esa misma tarde',{dark:'36,28,28',el:[['k','Esa misma tarde,',W/2,H/2-90,0,30],['r','Esa misma tarde, el director del instituto, Frank',W/2,H/2+20,0,62]]});
+S('a greenwood y',{bg:['W3',1.4,1.1,0.5,0.65],shade:.2,el:[['r','A Greenwood y a una alumna que sí',W/2,930,0,54]]});
+S('segun muchos testigos',{blur:['W4',14,.6],el:[['t','Según muchos testigos, en el colegio aparecen hombres',W/2,H/2-30,0,60],['s','SEGÚN MUCHOS TESTIGOS',1470,300,'segun muchos testigos en',40,{rot:.05}]]});
+S('veinticuatro testigos recuerdan',{bg:['W5',1.3,1.05,0.4,0.55],shade:.2,el:[['r','Veinticuatro testigos recuerdan haber visto policías o militares',W/2,930,0,54],['p','G20',W-420,1040,.5,520,{from:'r'}]]});
+S('segun varios relatos',{bg:['W6',1.05,1.3,0.45,0.4],shade:.2,el:[['r','Según varios relatos, hubo soldados con jeeps, camiones',W/2,930,0,54],['s','SEGÚN VARIOS RELATOS',1470,300,'segun varios relatos hubo',40,{rot:.05}]]});
+const SC=BUILD();

@@ -1,0 +1,22 @@
+// 01b_knowles · generado automáticamente a partir de la voz
+S('y aqui empieza',{bg:['K4',1.1,1.4,0.5,0.5],shade:.2,el:[['r','Y aquí empieza lo que convierte esto en',W/2,930,0,54]]});
+S('porque en mundrabilla',{blur:['K5',14,.6],el:[['t','Porque en Mundrabilla hay camioneros',W/2,H/2-30,0,60],['s','SEGÚN LAS CRÓNICAS',1470,300,'segun las cronicas',40,{rot:.05}]]});
+S('y no es el',{bg:['K6',1.05,1.3,0.45,0.4],shade:.2,el:[['r','Y no es el único aviso',W/2,930,0,54],['p','G5a',W-420,1040,.5,520,{from:'r'}]]});
+S('la familia sigue',{dark:'26,32,34',el:[['k','La familia sigue',W/2,H/2-90,0,30],['r','La familia sigue hasta Ceduna, ya en Australia',W/2,H/2+20,0,62]]});
+S('y la policia',{bg:['K8',1.3,1.05,0.5,0.5],shade:.2,el:[['r','Y la policía no se ríe',W/2,930,0,54],['s','SEGÚN LOS AGENTES',1470,300,'segun los agentes',40,{rot:.05}]]});
+S('un portavoz de',{blur:['K2',14,.6],el:[['t','Un portavoz de la policía llegó a decir',W/2,H/2-30,0,60],['s','SEGÚN LA FAMILIA',1470,300,'segun la familia',40,{rot:.05}]]});
+S('un agente forense',{bg:['K3',1.3,1.05,0.5,0.65],shade:.2,el:[['r','Un agente forense tomó muestras del polvo del',W/2,930,0,54]]});
+S('y el caso',{bg:['K4',1.1,1.4,0.45,0.4],shade:.2,el:[['r','Y el caso da la vuelta al mundo',W/2,930,0,54],['p','G18',W-420,1040,.5,520,{from:'r'}]]});
+S('las muestras del',{bg:['K5',1.4,1.1,0.6,0.5],shade:.2,el:[['r','Las muestras del polvo se analizaron en Australia',W/2,930,0,54],['s','SEGÚN UN SEGUNDO ANÁLISIS',1470,300,'segun un segundo',40,{rot:.05}]]});
+S('nada que no',{blur:['K6',14,.6],el:[['t','Nada que no pueda acabar encima de un',W/2,H/2-30,0,60]]});
+S('los escepticos explican',{bg:['K7',1.3,1.05,0.6,0.5],shade:.2,el:[['r','Los escépticos explican la luz como un espejismo',W/2,930,0,54]]});
+S('y la voz',{dark:'26,32,34',el:[['k','Y la voz',W/2,H/2-90,0,30],['r','Y la voz grave puede venir de horas',W/2,H/2+20,0,62]]});
+S('con el miedo',{bg:['K2',1.05,1.3,0.4,0.55],shade:.2,el:[['r','Con el miedo, el agotamiento y la oscuridad',W/2,930,0,54],['p','G18',W-420,1040,.5,520,{from:'r'}]]});
+S('pero hay cosas',{blur:['K3',14,.6],el:[['t','Pero hay cosas que esa explicación no termina',W/2,H/2-30,0,60]]});
+S('una policia que',{bg:['K4',1.1,1.4,0.5,0.5],shade:.2,el:[['r','Una policía que vio el coche esa misma',W/2,930,0,54]]});
+S('y testigos en',{bg:['K5',1.05,1.3,0.6,0.5],shade:.2,el:[['r','Y testigos en la carretera y en el',W/2,930,0,54]]});
+S('a dia de',{bg:['K6',1.05,1.3,0.6,0.5],shade:.2,el:[['r','A día de hoy, la familia Knowles nunca',W/2,930,0,54]]});
+S('lo de los',{blur:['K7',14,.6],el:[['t','Lo de los Knowles fue una persecución en',W/2,H/2-30,0,60]]});
+S('pero ocho anos',{bg:['K8',1.4,1.1,0.4,0.55],shade:.2,el:[['r','Pero ocho años antes, en una granja del',W/2,930,0,54]]});
+S('posarse y esta',{dark:'28,28,32',el:[['k','Posarse. Y esta',W/2,H/2-90,0,30],['r','Y esta vez dejó pruebas en el suelo',W/2,H/2+20,'y esta vez',62]]});
+const SC=BUILD();

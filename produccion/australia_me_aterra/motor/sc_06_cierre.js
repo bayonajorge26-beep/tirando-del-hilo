@@ -1,0 +1,12 @@
+S(0,{tr:null,map:{all:1,n:5,thread:1.2},el:[['r','una familia en la carretera',W/2,930,0,54]]});
+S('Un granjero delante',{bg:['R2',1.2,1.05,.6,.5],shade:.25,el:[['r','un granjero ante un depósito vacío',W/2,930,0,54]]});
+S('Un colegio entero',{bg:['W3',1.2,1.05,.5,.4],shade:.2,el:[['r','un colegio entero mirando al cielo',W/2,930,0,54]]});
+S('Treinta y ocho personas',{bg:['B4',1.2,1.04,.5,.5],shade:.25,el:[['r','38 personas saludando',W/2,930,0,54]]});
+S('Y dos coches',{bg:['C5',1.25,1.05,.5,.5],shade:.2,el:[['r','dos coches en Dandenong',W/2,930,0,54]]});
+S('Cinco casos',{map:{all:1,n:5,thread:1.4},el:[['h','5 CASOS',W/2,130,0,110,{col:'#fff'}],['k','34 años · de 1959 a 1993',W/2,250,'treinta y cuatro',30]]});
+S('Y en todos algo que',{dark:'34,28,30',el:[['k','En todos',W/2,H/2-110,0,30],['h','NUNCA UNA SOLA PERSONA',W/2,H/2+10,'nunca fue',74,{col:'#e3121b'}]]});
+S('Y fijate en otra cosa',{dark:'28,30,36',el:[['k','Y otra cosa que se repite',W/2,H/2-130,0,30],['r','las pruebas se quedaron a medias',W/2,H/2-20,'las pruebas',58],['s','SIN CONFIRMAR',W/2,H/2+170,'un polvo',44,{rot:-.03}]]});
+S('Para unos tantos testigos',{map:{all:1,n:5,thread:0},el:[['r','Para unos, no se equivocan',W/2-0,930,0,54]]});
+S('Para otros el miedo',{blur:['K1',14,.6],el:[['r','Para otros, el miedo y la memoria',W/2,H/2-30,0,56]]});
+S('Tu decides',{dark:'20,20,22',pre(g,t,lt){const a=lin(lt,.2,.8);g.globalAlpha=a;const l=I.logo;if(l)g.drawImage(l,W/2-220,H/2-380,440,440*l.height/l.width);g.globalAlpha=1},el:[['h','TÚ DECIDES.',W/2,H/2+170,.2,150,{col:'#fff'}]]});
+const SC=BUILD();
