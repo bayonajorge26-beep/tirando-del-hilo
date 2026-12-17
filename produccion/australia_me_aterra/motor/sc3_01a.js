@@ -1,0 +1,140 @@
+// EXPEDIENTE 1/5 · LOS KNOWLES (parte A) · 162 s · escenas a mano, ancladas a la voz
+let _qi=0;const Q=(ph,d=0)=>{const i=FIND(ph,_qi);_qi=i;return TT(i)+d};
+const V={};[
+ ['carretera','entender la carretera'],['nul','El Nullarbor es'],['llan','llanura del sur'],['media','tan grande como media'],['arbol','sin un solo arbol'],['latin','del latin'],['ning','ningun arbol'],
+ ['cruza','La cruza una'],['eyre','la Eyre'],['recta','completamente recta'],['146','ciento cuarenta'],['curva','Ni una curva'],['noche','De noche no'],['casas','no hay casas'],['cob','no hay cobertura'],
+ ['area','Entre un area'],['cien','mas de cien'],['nada','kilometros de nada'],['conducir','Es como conducir'],['mar','mar seco'],['pasa','Si te pasa'],['nadie','nadie va a'],['amanezca','hasta que amanezca'],
+ ['enero','Enero de mil'],['faye','Faye Knowles'],['perth','madre de Perth'],['cruzap','cruza el pais'],['melb','hacia Melbourne'],['hijos','con sus tres hijos'],['patrick','Patrick'],['sean','Sean y'],['wayne','Wayne'],
+ ['ford','Van en un Ford'],['perros','dos perros'],['trece','mas de trece horas'],['conduce','Conduce Sean'],['entre2','entre las dos'],['cerca','estan cerca de'],['frontera','en la frontera'],['occ','Occidental'],['sur','Australia del Sur'],
+ ['luz','Primero ven una luz'],['horiz','en el horizonte'],['camion','Piensan que es'],['pero','Pero la luz'],['segfam','Segun la familia'],['rapido','demasiado rapido'],['altura','a la altura'],['detras','aparece detras'],
+ ['desc','Faye la describe'],['huevo','un huevo dentro'],['brill','Brillante'],['amar','amarillenta'],['metro','un metro de ancho'],
+ ['pisa','Sean pisa'],['segrel','Segun su relato'],['200','casi doscientos'],['nolo','Y no lo consigue'],['sigue','La luz les sigue'],
+ ['entonces','Y entonces'],['golpe','un golpe seco'],['techo','en el techo'],['posado','Algo se ha posado'],['vent','Faye baja la ventanilla'],['toca','y toca'],
+ ['blando','era blando'],['esponja','de esponja'],['caliente','estaba caliente'],['mete','Cuando mete'],['polvo','un polvo negro'],['ceniza','como ceniza'],
+ ['viene','Lo que viene despues'],['famoso','hecho famoso'],['seg4','Segun los cuatro'],['vibrar','empieza a vibrar'],['levanta','se levanta del'],
+ ['olor','Un olor horrible'],['cadaver','como a cadaver'],['humo','especie de humo'],['zumb','un zumbido grave'],['hablar','intentan hablar'],['raras','suenan raras'],['cinta','como una cinta'],
+ ['patr2','Patrick lo conto'],['frase','una frase que'],['cerebro','sacando el cerebro'],['cae','el coche cae'],['rueda','Revienta una rueda'],['frenar','Sean consigue frenar'],['corriendo','salen corriendo'],['matorr','entre los matorrales'],
+ ['esperan','Esperan ahi'],['oscuras','a oscuras'],['quince','Unos quince'],['vuelven','Despues vuelven'],['rueda2','cambian la rueda'],['punto','siguiente punto con luz'],['mund','el area de servicio']
+].forEach(([k,ph])=>V[k]=Q(ph));
+const HITS={big:[V['146'],V.trece,V['200'],V.golpe,V.cae,V.quince],stamps:[V.segfam,V.segrel,V.seg4],notes:[V.cerebro-1.2]};
+const NB=[V.nul,V.carretera];
+const SC=[
+// 0 · expediente 1/5
+{a:0,tr:null,draw(g,t,lt){expCard(g,t,lt,1,'Los Knowles','Nullarbor, Australia','Enero de 1988');kick(g,'primero tienes que entender la carretera',W/2,H-140,lin(t,V.carretera-.9,V.carretera-.6),22,'center','#d8d2c4')}},
+// 1 · el Nullarbor en el mapa, del tamaño de media España
+{a:V.nul-.1,tr:'Z',draw(g,t,lt){const c=wLerp(wcam(3315,1505,1.85),wcam(3268,1500,3.1),lin(lt,0,2.2));auMap(g,c);const [x,y]=P2(c,'nul');
+  spainOn(g,c,AUP.nul[0]+6,AUP.nul[1]-14,.71,lin(t,V.media,V.media+.6));{const [sx,sy]=c.P(AUP.nul[0]+6,AUP.nul[1]-60);kick(g,'media España',sx,sy,lin(t,V.media+.4,V.media+.7),22)}pinC(g,x,y,lin(lt,1.6,1.9));pulse(g,x,y,t,lin(lt,1.6,1.9)*(1-lin(t,V.media,V.media+.3)));
+  title(g,'Nullarbor',W/2,150,lin(t,V.nul+.3,V.nul+.6),88);swapBox(g,[[V.llan,'una llanura del sur de Australia'],[V.media,'tan grande como media España']],t,W/2,250,48);vign(g,.45)}},
+// 2 · sin un solo árbol: el nombre en latín
+{a:V.arbol-.1,tr:'L',draw(g,t,lt){bg(g,'K1',1.04,1.18,.5,.62,lt,7);shade(g,.35);const p=eo(lin(lt,0,7));cut(g,'G19a',lerp(330,260,p),H+20,300,{sh:0});cut(g,'G19c',lerp(1620,1700,p),H+30,360,{sh:0,flip:true});
+  const ks=lin(t,V.latin,V.latin+.6);const k0=lin(lt,0,.35);
+  if(ks<=0){kick(g,'Sin un solo árbol',W/2,H/2-120,k0,32);huge(g,'NULLARBOR',W/2,H/2,k0,180,'#fff')}
+  else{const e=eo(ks),sep=e*170;huge(g,'NULL',W/2-330-sep,H/2,1,180,'#fff');huge(g,'ARBOR',W/2+250+sep,H/2,1,180,'#fff');
+   kick(g,'del latín',W/2,H/2-150,ks,30);const kt=lin(t,V.ning,V.ning+.4);kick(g,'ninguno',W/2-330-sep,H/2+120,kt,30,'center','#ff6b6b');kick(g,'árbol',W/2+250+sep,H/2+120,kt,30,'center','#ff6b6b')}
+  vign(g,.55)}},
+// 3 · una única carretera, recta 146 km, ni una curva
+{a:V.cruza-.1,tr:'Z',draw(g,t,lt){const v=bg(g,'K1',1.1,1.75,.5,.6,lt,9);shade(g,.12);const p=eo(lin(lt,0,9));
+  cut(g,'G19b',lerp(280,-300,p),H+60,lerp(300,700,p),{sh:0});cut(g,'G19c',lerp(1660,2250,p),H+60,lerp(300,700,p),{sh:0,flip:true});
+  cap(g,'La cruza una única carretera','Eyre Highway',120,150,lin(t,V.eyre,V.eyre+.4),50);
+  const kn=lin(t,V['146'],V['146']+1.4);if(t<V.curva){countUp(g,0,146,' KM',W/2,H/2-20,kn,220,'#fff');kick(g,'en línea recta',W/2,H/2+110,lin(t,V['146']+.4,V['146']+.8),32)}
+  else{huge(g,'NI UNA CURVA',W/2,H/2,lin(t,V.curva,V.curva+.3),150,'#fff')}vign(g,.55)}},
+// 4 · de noche: sin farolas, sin casas, sin cobertura (cada «no hay» apaga más la escena)
+{a:V.noche-.1,tr:'L',draw(g,t,lt){bg(g,'K2',1.25,1.05,.5,.55,lt,5.5);const d=.15+.18*(t>V.casas)+.18*(t>V.cob);shade(g,d);flick(g,t);
+  kick(g,'De noche',W/2,H/2-80,lin(t,V.noche,V.noche+.3),34);swapBox(g,[[V.noche+.5,'no hay farolas'],[V.casas,'no hay casas'],[V.cob,'no hay cobertura']],t,W/2,H/2+20,80);vign(g,.6)}},
+// 5 · más de cien kilómetros de nada entre dos áreas de servicio
+{a:V.area-.1,tr:'U',draw(g,t,lt){bgBlur(g,'K1',lt,12,.6);const y=H/2+60,x0=300,x1=1620,k=lin(lt,.2,.6),kr=lin(t,V.cien-.3,V.nada+.4);
+  g.save();g.strokeStyle='rgba(255,255,255,.85)';g.lineWidth=8;g.setLineDash([40,26]);g.lineDashOffset=-t*80;g.beginPath();g.moveTo(x0,y);g.lineTo(lerp(x0,x1,eo(kr)),y);g.stroke();g.restore();
+  pinC(g,x0,y,k);kick(g,'área de servicio',x0,y+70,k,20);pinC(g,x1,y,lin(t,V.nada,V.nada+.3));kick(g,'la siguiente',x1,y+70,lin(t,V.nada,V.nada+.3),20);
+  countUp(g,0,100,' KM',W/2,y-150,lin(t,V.cien,V.cien+1),170,'#fff');kick(g,'de nada',W/2,y-40,lin(t,V.nada,V.nada+.3),30);vign(g,.5)}},
+// 6 · el fondo de un mar seco · nadie va a enterarse
+{a:V.conducir-.1,tr:'Z',draw(g,t,lt){bg(g,'K2',1.05,1.4,.5,.6,lt,6.5);coldGrade(g,.6);shade(g,.15);const kA=1-lin(t,V.pasa-.2,V.pasa);
+  kick(g,'Es como conducir',W/2,820,lin(t,V.conducir,V.conducir+.3)*kA,30);rbox(g,'por el fondo de un mar seco',W/2,900,lin(t,V.mar-.4,V.mar)*kA,60);
+  kick(g,'Si te pasa algo ahí',W/2,820,lin(t,V.pasa,V.pasa+.3),30);rbox(g,'nadie va a enterarse hasta que amanezca',W/2,900,lin(t,V.nadie,V.nadie+.4),56);vign(g,.6)}},
+// 7 · enero de 1988
+{a:V.enero-.1,tr:'Z',draw(g,t,lt){bg(g,'K1',1.3,1.1,.5,.42,lt,2.6,lerp(12,0,eo(lin(lt,0,.6))));shade(g,.25);title(g,'Enero 1988',W/2,H/2,lin(lt,0,.4),120);vign(g,.6)}},
+// 8 · Faye Knowles, de Perth a Melbourne
+{a:V.faye-.1,tr:'L',draw(g,t,lt){const c=wLerp(wcam(3200,1530,3.2),wcam(3245,1545,2.4),lin(t,V.cruzap,V.cruzap+1.5));auMap(g,c);const [px,py]=P2(c,'perth'),[mx,my]=P2(c,'mel');
+  pinC(g,px,py,lin(t,V.perth,V.perth+.3));kick(g,'Perth',px+20,py+60,lin(t,V.perth,V.perth+.3),22);
+  thread(g,[[px,py],[(px+mx)/2,(py+my)/2+40],[mx,my]],lin(t,V.cruzap,V.melb+.6));pinC(g,mx,my,lin(t,V.melb,V.melb+.3));kick(g,'Melbourne',mx,my+60,lin(t,V.melb,V.melb+.3),22);
+  ficha(g,'Faye Knowles','Madre · de Perth\nCruza el país en coche',W/2,850,lin(t,V.faye,V.faye+.45)*(1-lin(t,V.hijos-.3,V.hijos)),{head:'Testigo'});vign(g,.45)}},
+// 9 · con sus tres hijos, ya adultos
+{a:V.hijos-.1,tr:'U',draw(g,t,lt){bgBlur(g,'K2',lt,14,.55);kick(g,'Con sus tres hijos, ya adultos',W/2,170,lin(t,V.hijos,V.hijos+.3),30);
+  [['Patrick',V.patrick,-.04],['Sean',V.sean,.03],['Wayne',V.wayne,-.02]].forEach(([n,t0,r],i)=>ficha(g,n,'Hijo de Faye',W/2+(i-1)*560,H/2+60,lin(t,t0-.15,t0+.3),{head:'Testigo',w:500,rot:r}));vign(g,.5)}},
+// 10 · un Ford Telstar, los dos perros
+{a:V.ford-.1,tr:'Z',draw(g,t,lt){bg(g,'K1',1.12,1.04,.5,.62,lt,4,5);shade(g,.5);const x=lerp(1180,1000,lin(lt,0,4));const r=car(g,x,960+Math.sin(t*9)*2,880,{lights:1});
+  const kd=eo(lin(t,V.perros,V.perros+.5));if(kd>0){cut(g,'G17',1560+(1-kd)*300,985,390,{a:kd,f:'brightness(.75) saturate(.7)'});cut(g,'G17',1830+(1-kd)*300,995,350,{a:kd,flip:true,f:'brightness(.75) saturate(.7)'})}
+  rbox(g,'Ford Telstar',W/2,150,lin(t,V.ford+.3,V.ford+.7),60);kick(g,'con los dos perros de la familia',W/2,240,lin(t,V.perros,V.perros+.3),28);vign(g,.55)}},
+// 11 · más de trece horas de viaje · conduce Sean · entre las 2 y las 4
+{a:V.trece-.1,tr:'L',draw(g,t,lt){bgBlur(g,'K2',lt,12,.55);const kA=1-lin(t,V.conduce-.15,V.conduce+.1);countUp(g,0,13,' H',W/2,H/2-40,lin(t,V.trece,V.trece+.8)*kA,240,'#fff');kick(g,'de viaje',W/2,H/2+100,lin(t,V.trece+.4,V.trece+.7)*kA,32);
+  const kc=lin(t,V.conduce,V.conduce+.4);clockMiss(g,W/2-380,H/2,230,10,10*cl(lin(t,V.entre2,V.entre2+1.6)),kc,t);kick(g,'Conduce Sean',W/2+330,H/2-80,kc,30);rbox(g,'entre las 2 y las 4',W/2+330,H/2+10,lin(t,V.entre2,V.entre2+.4),60);kick(g,'de la madrugada',W/2+330,H/2+95,lin(t,V.entre2+.6,V.entre2+.9),24);vign(g,.55)}},
+// 12 · cerca de Mundrabilla, en la frontera entre dos estados
+{a:V.cerca-.1,tr:'Z',draw(g,t,lt){const c=wLerp(wcam(3245,1545,2.4),wcam(3250,1480,4.4),lin(lt,0,1.8));auMap(g,c);const [x,y]=P2(c,'mun');
+  const kb=lin(t,V.frontera,V.frontera+1);if(kb>0){const [ax,ay]=P2(c,'b129n'),[bx,by]=P2(c,'b129s');g.save();g.strokeStyle='rgba(255,255,255,.85)';g.lineWidth=4;g.setLineDash([18,12]);g.beginPath();g.moveTo(bx+4,by);g.lineTo(lerp(bx+4,ax,eo(kb)),lerp(by,ay,eo(kb)));g.stroke();g.restore()}
+  pinC(g,x,y,lin(lt,1.4,1.7));pulse(g,x,y,t,lin(lt,1.4,1.7));title(g,'Mundrabilla',W/2,150,lin(t,V.cerca+.4,V.cerca+.8),84);
+  kick(g,'Australia Occidental',x-330,y-260,lin(t,V.occ,V.occ+.3),22);kick(g,'Australia del Sur',x+330,y-260,lin(t,V.sur,V.sur+.3),22);vign(g,.45)}},
+// 13 · primero ven una luz delante · piensan que es un camión
+{a:V.luz-.1,tr:'L',draw(g,t,lt){const v=bg(g,'K1',1.15,1.4,.5,.6,lt,5.5);shade(g,.4);coldGrade(g,.4);const [hx,hy]=v.P(.5,.5);egg(g,hx,hy,lerp(10,22,lin(lt,0,5)),lin(t,V.luz+.5,V.luz+1),t);
+  kick(g,'Primero ven una luz',W/2,150,lin(t,V.luz,V.luz+.3),32);rbox(g,'en el horizonte',W/2,230,lin(t,V.horiz,V.horiz+.4),60);
+  const kt=lin(t,V.camion,V.camion+.5);if(kt>0){cut(g,'G18',1500,960,420*eo(kt),{a:kt*.85,f:'brightness(.45) saturate(.6)'});title(g,'¿un camión?',1500,520,kt,56)}vign(g,.55)}},
+// 14 · la luz no se comporta como un camión: se acerca, se pone a su altura, aparece detrás
+{a:V.pero-.1,tr:'Z',draw(g,t,lt){bg(g,'K1',1.1,1.05,.5,.62,lt,8,6);shade(g,.55);coldGrade(g,.4);const cx=W/2+80,cy=930;car(g,cx,cy+Math.sin(t*9)*2,820,{lights:1});
+  const a1=lin(t,V.rapido-.3,V.rapido+1.2),a2=lin(t,V.altura,V.altura+1),a3=lin(t,V.detras-.4,V.detras+.8);
+  let ex=lerp(-80,cx-120,eio(a1)),ey=lerp(520,560,eio(a1)),r=lerp(14,60,eio(a1));ex=lerp(ex,cx-80,eio(a2));ey=lerp(ey,450,eio(a2));ex=lerp(ex,cx+620,eio(a3));ey=lerp(ey,640,eio(a3));r=lerp(r,48,eio(a3));
+  egg(g,ex,ey,r,lin(lt,.2,.6),t);stamp(g,'SEGÚN LA FAMILIA',1480,330,.05,lin(t,V.segfam,V.segfam+.3),40);
+  swapBox(g,[[V.pero,'la luz no se comporta como un camión'],[V.rapido-.2,'se acerca demasiado rápido'],[V.altura,'se pone a la altura del coche'],[V.detras-.2,'y luego aparece detrás']],t,W/2,150,54);vign(g,.55)}},
+// 15 · un huevo dentro de una huevera
+{a:V.desc-.1,tr:'L',draw(g,t,lt){const v=bg(g,'K3',1.08,1.6,.4,.42,lt,5.5);shade(g,.12);const [ex,ey]=v.P(.405,.415);egg(g,ex,ey,v.S(32),.85,t);
+  kick(g,'Faye la describe con una imagen muy concreta',W/2,860,lin(t,V.desc,V.desc+.3),26);rbox(g,'«un huevo dentro de una huevera»',W/2,945,lin(t,V.huevo,V.huevo+.4),58);vign(g,.55)}},
+// 16 · brillante, amarillenta, de un metro de ancho
+{a:V.brill-.1,tr:'Z',draw(g,t,lt){bgDark(g,t,'30,28,22');const s=lerp(1,1.08,lin(lt,0,5));egg(g,W/2,H/2-20,170*s,eo(lin(lt,0,.5)),t);
+  swapBox(g,[[V.brill,'brillante'],[V.amar,'amarillenta']],t,W/2,150,60);dim(g,W/2-170*s*.85,H/2+230,W/2+170*s*.85,H/2+230,lin(t,V.metro,V.metro+.6),'≈ 1 M',90);vign(g,.45)}},
+// 17 · Sean pisa el acelerador: casi 200 km/h
+{a:V.pisa-.1,tr:'U',draw(g,t,lt){const [dx,dy]=shk(t,V.pisa+.3,4.5,7);g.save();camWrap(g,dx,dy,1.03);const v=bg(g,'K2',1.15,1.75,.5,.55,lt,5.5);shade(g,.2);g.restore();
+  const [vx,vy]=v.P(.5,.5);streaks(g,vx,vy,t,lin(t,V.pisa+.2,V.pisa+.8));stamp(g,'SEGÚN SU RELATO',1500,260,.05,lin(t,V.segrel,V.segrel+.3),40);
+  kick(g,'Sean pisa el acelerador',W/2,H/2-150,lin(t,V.pisa,V.pisa+.3),32);countUp(g,0,200,' KM/H',W/2,H/2,lin(t,V['200'],V['200']+1.3),190,'#fff');kick(g,'para quitársela de encima',W/2,H/2+120,lin(t,V['200']+1.4,V['200']+1.7),28);vign(g,.6)}},
+// 18 · y no lo consigue · la luz les sigue (retrovisor)
+{a:V.nolo-.1,tr:'Z',draw(g,t,lt){const v=bg(g,'K8',1.1,1.3,.53,.32,lt,4);shade(g,.1);const [mx,my]=v.P(.545,.245);egg(g,mx,my,v.S(16),.9,t);
+  rbox(g,'y no lo consigue',W/2,830,lin(t,V.nolo,V.nolo+.4),60);kick(g,'La luz les sigue',W/2,920,lin(t,V.sigue,V.sigue+.3),32);vign(g,.55)}},
+// 19 · un golpe seco en el techo
+{a:V.entonces-.1,tr:'L',draw(g,t,lt){const [dx,dy]=shk(t,V.golpe,.7,40);g.save();camWrap(g,dx,dy,1.05);bg(g,'K3',1.3,1.15,.6,.45,lt,4.5,3);shade(g,.4);g.restore();flash(g,t,V.golpe,.6,.35);
+  stamp(g,'SEGÚN LA FAMILIA',W/2,260,-.04,lin(t,V.entonces+.4,V.entonces+.7),42);huge(g,'UN GOLPE SECO',W/2,H/2+40,lin(t,V.golpe,V.golpe+.2),150,'#fff');kick(g,'en el techo',W/2,H/2+160,lin(t,V.techo,V.techo+.3),34);vign(g,.6)}},
+// 20 · algo se ha posado encima · Faye saca la mano y toca
+{a:V.posado-.1,tr:'Z',draw(g,t,lt){bgBlur(g,'K2',lt,10,.55);const sq=1-.02*Math.sin(cl(lt*3)*Math.PI);const r=car(g,W/2,980,1150,{lights:1,rot:0});
+  const kg=eo(lin(lt,0,.6));egg(g,W/2+40,r.top+40,70,kg,t);
+  title(g,'algo se ha posado encima',W/2,140,lin(t,V.posado,V.posado+.35),66);swapBox(g,[[V.vent,'Faye baja la ventanilla'],[V.toca,'saca la mano y toca lo que hay arriba']],t,W/2,230,46);vign(g,.55)}},
+// 21 · blando, como de esponja, y caliente
+{a:V.blando-.4,tr:'L',draw(g,t,lt){bgBlur(g,'K3',lt,9,.35);const warm=lin(t,V.caliente,V.caliente+1);g.save();g.globalCompositeOperation='overlay';g.fillStyle=`rgba(255,120,40,${.35*warm})`;g.fillRect(0,0,W,H);g.restore();
+  kick(g,'Según Faye, era',W/2,H/2-110,lin(lt,0,.3),32);swapBox(g,[[V.blando,'blando'],[V.esponja,'como de esponja'],[V.caliente,'y estaba caliente']],t,W/2,H/2,92);vign(g,.55)}},
+// 22 · un polvo negro, como ceniza
+{a:V.mete-.1,tr:'Z',draw(g,t,lt){bg(g,'K3',1.3,1.1,.45,.45,lt,5,8);shade(g,.3);ash(g,t,lin(t,V.polvo,V.polvo+.8));
+  kick(g,'Cuando mete la mano',W/2,H/2-100,lin(t,V.mete,V.mete+.3),32);rbox(g,'cubierta de un polvo negro',W/2,H/2,lin(t,V.polvo,V.polvo+.4),70);kick(g,'como ceniza',W/2,H/2+100,lin(t,V.ceniza,V.ceniza+.3),32);vign(g,.6)}},
+// 23 · lo que viene después (gancho)
+{a:V.viene-.1,tr:'U',draw(g,t,lt){bg(g,'K4',1.4,1.25,.55,.45,lt,4,lerp(22,10,lin(lt,0,4)));shade(g,.55);kick(g,'Lo que viene después',W/2,H/2-70,lin(t,V.viene,V.viene+.3),36);rbox(g,'es lo que ha hecho famoso este caso',W/2,H/2+30,lin(t,V.famoso-.3,V.famoso+.1),64);vign(g,.6)}},
+// 24 · el coche vibra y se levanta del suelo
+{a:V.seg4-.1,tr:'Z',draw(g,t,lt){const [dx,dy]=shk(t,V.vibrar,3,9);g.save();camWrap(g,dx,dy+lerp(0,-60,eio(lin(t,V.levanta,V.levanta+2))),1.08);bg(g,'K4',1.05,1.2,.55,.5,lt,5);shade(g,.1);g.restore();
+  stamp(g,'SEGÚN LOS CUATRO',1480,220,.05,lin(t,V.seg4,V.seg4+.3),42);swapBox(g,[[V.vibrar,'el coche empieza a vibrar'],[V.levanta,'y se levanta del suelo']],t,W/2,940,62);vign(g,.55)}},
+// 25 · olor a cadáver y humo negro (dentro del coche)
+{a:V.olor-.1,tr:'L',draw(g,t,lt){bg(g,'K8',1.05,1.25,.5,.6,lt,4.5);shade(g,.2);smoke(g,t,lin(t,V.humo-.4,V.humo+1.2));
+  kick(g,'Un olor horrible',W/2,820,lin(t,V.olor,V.olor+.3),32);swapBox(g,[[V.cadaver,'como a cadáver'],[V.humo,'y entra un humo negro']],t,W/2,905,66);vign(g,.6)}},
+// 26 · un zumbido grave · las voces lentas, como una cinta a menos velocidad
+{a:V.zumb-.1,tr:'Z',draw(g,t,lt){bgDark(g,t,'26,30,40');const slow=lin(t,V.raras,V.raras+1.5);wave(g,H/2+60,t*(1-.6*slow),lerp(9,3,slow),lerp(70,120,slow),eo(lin(lt,0,.5)));
+  title(g,'un zumbido grave',W/2,170,lin(t,V.zumb,V.zumb+.35)*(1-lin(t,V.hablar-.2,V.hablar)),70);
+  swapBox(g,[[V.hablar,'cuando intentan hablar'],[V.raras,'sus voces suenan lentas, más graves'],[V.cinta,'como una cinta a menos velocidad']],t,W/2,250,52);vign(g,.45)}},
+// 27 · Patrick: como si le estuvieran sacando el cerebro
+{a:V.patr2-.1,tr:'L',draw(g,t,lt){bgBlur(g,'K8',lt,14,.6);ficha(g,'Patrick Knowles','Hijo de Faye\nIba en el coche',560,H/2,lin(lt,0,.45),{head:'Testigo',w:600});
+  kick(g,'Una frase que da escalofríos',1300,300,lin(t,V.frase,V.frase+.3),26);note(g,'«Sintió como si le\nestuvieran sacando\nel cerebro»',1320,H/2+60,lin(t,V.cerebro-1.2,V.cerebro-.8),t,V.cerebro-1.2,40,{head:'Su relato',cps:34,w:660});vign(g,.5)}},
+// 28 · de golpe el coche cae · revienta una rueda
+{a:V.cae-.6,tr:'Z',draw(g,t,lt){const [dx,dy]=shk(t,V.cae+.25,.8,40);g.save();camWrap(g,dx,dy,1.04);bg(g,'K1',1.15,1.05,.5,.62,lt,5,5);shade(g,.5);
+  const lift=lerp(260,0,eio(lin(t,V.cae-.3,V.cae+.25)));dust(g,W/2,980,t,V.cae+.25,1.3);car(g,W/2,980,1000,{lift,lights:1});g.restore();flash(g,t,V.cae+.25,.5,.3);flash(g,t,V.rueda+.3,.35,.25);
+  title(g,'de golpe, el coche cae',W/2,150,lin(t,V.cae,V.cae+.3),70);rbox(g,'revienta una rueda trasera',W/2,240,lin(t,V.rueda,V.rueda+.4),54);vign(g,.55)}},
+// 29 · se esconden entre los matorrales con los perros
+{a:V.frenar-.1,tr:'L',draw(g,t,lt){const v=bg(g,'K5',1.04,1.22,.45,.55,lt,5.5);shade(g,.15);const p=eo(lin(lt,0,5.5));cut(g,'G19c',lerp(1720,1820,p),H+40,lerp(420,520,p),{sh:0,flip:true});cut(g,'G19b',lerp(200,120,p),H+40,lerp(360,440,p),{sh:0});
+  kick(g,'Sean consigue frenar en el arcén',W/2,150,lin(t,V.frenar,V.frenar+.3),28);swapBox(g,[[V.corriendo,'los cuatro salen corriendo'],[V.matorr-.3,'a esconderse entre los matorrales']],t,W/2,235,56);vign(g,.55)}},
+// 30 · esperan a oscuras · unos quince minutos
+{a:V.esperan-.1,tr:'Z',draw(g,t,lt){bg(g,'K5',1.3,1.15,.4,.5,lt,5.5,9);shade(g,.55);const kc=lin(t,V.quince-.2,V.quince+.3);
+  kick(g,'Esperan ahí, a oscuras',W/2,150,lin(t,V.esperan,V.esperan+.3),30);rbox(g,'a que la luz se vaya',W/2,235,lin(t,V.oscuras+.5,V.oscuras+.9),58);
+  clockMiss(g,W/2-260,H/2+150,190,0,15*cl(lin(t,V.quince,V.quince+1.5)),kc,t);huge(g,'15 MIN',W/2+250,H/2+150,lin(t,V.quince+.3,V.quince+.6),150,'#fff');vign(g,.55)}},
+// 31 · vuelven, cambian la rueda y conducen hasta Mundrabilla
+{a:V.vuelven-.1,tr:'L',draw(g,t,lt){bg(g,'K6',1.04,1.3,.45,.5,lt,7.5);shade(g,.12);
+  swapBox(g,[[V.vuelven,'vuelven y cambian la rueda'],[V.punto-.6,'hasta el siguiente punto con luz']],t,W/2,150,32,'k');title(g,'Mundrabilla',W/2,900,lin(t,V.mund+.4,V.mund+.8),90);kick(g,'Área de servicio',W/2,990,lin(t,V.mund,V.mund+.3),26);vign(g,.55)}},
+];

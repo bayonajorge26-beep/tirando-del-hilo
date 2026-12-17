@@ -13,5 +13,5 @@ html,body{margin:0;background:#000;overflow:hidden}canvas{display:block}
 <script>const IMGS={};const im=(k,p)=>IMGS[k]=p;
 '__IMGS__'.trim().split(' ').forEach(k=>im(k,'../img/'+k+'.png'));im('logo','../img/logo.png');
 </script>
-<script src="core.js"></script><script src="piezas.js"></script><script src="estilo.js"></script><script src="escenas.js"></script><script src="aus.js"></script><script src="__SC__"></script>
+<script src="core.js"></script><script src="piezas.js"></script><script src="estilo.js"></script><script src="escenas.js"></script><script src="aus.js"></script><script src="aus2.js"></script><script src="__SC__"></script>
 </body></html>
