@@ -11,7 +11,7 @@ html,body{margin:0;background:#000;overflow:hidden}canvas{display:block}
 </style></head><body><canvas id="c" width="1920" height="1080"></canvas>
 <script src="../voz/words___PART__.js"></script><script src="mapru.js"></script><script src="mapnw.js"></script><script src="mapmundi.js"></script>
 <script>const IMGS={};const im=(k,p)=>IMGS[k]=p;
-'__IMGS__'.trim().split(' ').forEach(k=>im(k,'../img/'+k+'.png'));im('logo','../img/logo.png');
+'__IMGS__'.trim().split(' ').forEach(k=>im(k,'../img/'+k+'.png'));im('logo','../img/logo.png');'__SEQ__'.trim().split(' ').filter(Boolean).forEach(k=>im(k,'../img_seq/'+k+'.jpg'));
 </script>
 <script src="core.js"></script><script src="piezas.js"></script><script src="estilo.js"></script><script src="escenas.js"></script><script src="aus.js"></script><script src="aus2.js"></script><script src="__SC__"></script>
 </body></html>

@@ -1,0 +1,77 @@
+[Script Info]
+ScriptType: v4.00+
+PlayResX: 1920
+PlayResY: 1080
+WrapStyle: 0
+
+[V4+ Styles]
+Format: Name, Fontname, Fontsize, PrimaryColour, SecondaryColour, OutlineColour, BackColour, Bold, Italic, Underline, StrikeOut, ScaleX, ScaleY, Spacing, Angle, BorderStyle, Outline, Shadow, Alignment, MarginL, MarginR, MarginV, Encoding
+Style: Sub,Poppins Medium,38,&H00FFFFFF,&H00FFFFFF,&H99000000,&H99000000,0,0,0,0,100,100,0,0,3,10,0,2,80,80,22,1
+
+[Events]
+Format: Layer, Start, End, Style, Name, MarginL, MarginR, MarginV, Effect, Text
+Dialogue: 0,0:00:00.03,0:00:01.47,Sub,,0,0,0,,Para entender este caso,
+Dialogue: 0,0:00:01.47,0:00:03.71,Sub,,0,0,0,,primero tienes que entender la carretera.
+Dialogue: 0,0:00:03.71,0:00:05.63,Sub,,0,0,0,,El Nullarbor es una llanura del sur
+Dialogue: 0,0:00:05.63,0:00:08.59,Sub,,0,0,0,,de Australia tan grande como media España,
+Dialogue: 0,0:00:08.59,0:00:10.19,Sub,,0,0,0,,sin un solo árbol.
+Dialogue: 0,0:00:10.19,0:00:13.39,Sub,,0,0,0,,Su nombre viene del latín y significa justo eso:
+Dialogue: 0,0:00:13.39,0:00:14.57,Sub,,0,0,0,,ningún árbol.
+Dialogue: 0,0:00:14.57,0:00:16.59,Sub,,0,0,0,,La cruza una única carretera,
+Dialogue: 0,0:00:16.59,0:00:18.31,Sub,,0,0,0,,la Eyre, y en un tramo va
+Dialogue: 0,0:00:18.31,0:00:22.11,Sub,,0,0,0,,completamente recta durante ciento cuarenta y seis kilómetros.
+Dialogue: 0,0:00:22.11,0:00:23.35,Sub,,0,0,0,,Ni una curva.
+Dialogue: 0,0:00:23.35,0:00:27.51,Sub,,0,0,0,,De noche no hay farolas, no hay casas y no hay cobertura.
+Dialogue: 0,0:00:27.51,0:00:29.47,Sub,,0,0,0,,Entre un área de servicio y la siguiente
+Dialogue: 0,0:00:29.47,0:00:32.19,Sub,,0,0,0,,puede haber más de cien kilómetros de nada.
+Dialogue: 0,0:00:32.19,0:00:34.71,Sub,,0,0,0,,Es como conducir por el fondo de un mar seco.
+Dialogue: 0,0:00:34.71,0:00:38.51,Sub,,0,0,0,,Si te pasa algo ahí, nadie va a enterarse hasta que amanezca.
+Dialogue: 0,0:00:38.51,0:00:40.95,Sub,,0,0,0,,Enero de mil novecientos ochenta y ocho.
+Dialogue: 0,0:00:40.95,0:00:42.95,Sub,,0,0,0,,Faye Knowles, una madre de Perth,
+Dialogue: 0,0:00:42.95,0:00:46.79,Sub,,0,0,0,,cruza el país hacia Melbourne con sus tres hijos, ya adultos:
+Dialogue: 0,0:00:46.79,0:00:48.59,Sub,,0,0,0,,Patrick, Sean y Wayne.
+Dialogue: 0,0:00:48.59,0:00:51.75,Sub,,0,0,0,,Van en un Ford Telstar, con los dos perros de la familia,
+Dialogue: 0,0:00:51.75,0:00:53.95,Sub,,0,0,0,,y llevan más de trece horas de viaje.
+Dialogue: 0,0:00:53.95,0:00:55.15,Sub,,0,0,0,,Conduce Sean.
+Dialogue: 0,0:00:55.15,0:00:57.51,Sub,,0,0,0,,Son entre las dos y las cuatro de la madrugada,
+Dialogue: 0,0:00:57.51,0:00:59.11,Sub,,0,0,0,,y están cerca de Mundrabilla,
+Dialogue: 0,0:00:59.11,0:01:02.59,Sub,,0,0,0,,en la frontera entre Australia Occidental y Australia del Sur.
+Dialogue: 0,0:01:02.59,0:01:05.15,Sub,,0,0,0,,Primero ven una luz delante, en el horizonte.
+Dialogue: 0,0:01:05.15,0:01:06.59,Sub,,0,0,0,,Piensan que es un camión.
+Dialogue: 0,0:01:06.59,0:01:09.31,Sub,,0,0,0,,Pero la luz no se comporta como un camión.
+Dialogue: 0,0:01:09.31,0:01:12.03,Sub,,0,0,0,,Según la familia, se acerca demasiado rápido,
+Dialogue: 0,0:01:12.03,0:01:15.55,Sub,,0,0,0,,se pone a la altura del coche y luego aparece detrás.
+Dialogue: 0,0:01:15.55,0:01:18.27,Sub,,0,0,0,,Faye la describe con una imagen muy concreta:
+Dialogue: 0,0:01:18.27,0:01:20.35,Sub,,0,0,0,,un huevo dentro de una huevera.
+Dialogue: 0,0:01:20.35,0:01:24.19,Sub,,0,0,0,,Brillante, amarillenta, de un metro de ancho más o menos.
+Dialogue: 0,0:01:24.19,0:01:25.87,Sub,,0,0,0,,Sean pisa el acelerador.
+Dialogue: 0,0:01:25.87,0:01:27.71,Sub,,0,0,0,,Según su relato, llega a ir a casi
+Dialogue: 0,0:01:27.71,0:01:30.75,Sub,,0,0,0,,doscientos kilómetros por hora para quitársela de encima.
+Dialogue: 0,0:01:30.75,0:01:32.11,Sub,,0,0,0,,Y no lo consigue.
+Dialogue: 0,0:01:32.11,0:01:33.55,Sub,,0,0,0,,La luz les sigue.
+Dialogue: 0,0:01:33.55,0:01:37.55,Sub,,0,0,0,,Y entonces, según la familia, se oye un golpe seco en el techo.
+Dialogue: 0,0:01:37.55,0:01:39.87,Sub,,0,0,0,,Algo se ha posado encima del coche.
+Dialogue: 0,0:01:39.87,0:01:43.79,Sub,,0,0,0,,Faye baja la ventanilla, saca la mano y toca lo que hay arriba.
+Dialogue: 0,0:01:43.79,0:01:47.47,Sub,,0,0,0,,Dice que era blando, como de esponja, y que estaba caliente.
+Dialogue: 0,0:01:47.47,0:01:50.83,Sub,,0,0,0,,Cuando mete la mano, la tiene cubierta de un polvo negro,
+Dialogue: 0,0:01:50.83,0:01:51.79,Sub,,0,0,0,,como ceniza.
+Dialogue: 0,0:01:51.79,0:01:55.23,Sub,,0,0,0,,Lo que viene después es lo que ha hecho famoso este caso.
+Dialogue: 0,0:01:55.23,0:01:57.03,Sub,,0,0,0,,Según los cuatro, el coche empieza
+Dialogue: 0,0:01:57.03,0:01:59.15,Sub,,0,0,0,,a vibrar y se levanta del suelo.
+Dialogue: 0,0:01:59.15,0:02:01.31,Sub,,0,0,0,,Un olor horrible, como a cadáver,
+Dialogue: 0,0:02:01.31,0:02:04.43,Sub,,0,0,0,,llena el interior y entra una especie de humo negro.
+Dialogue: 0,0:02:04.43,0:02:06.11,Sub,,0,0,0,,Se oye un zumbido grave.
+Dialogue: 0,0:02:06.11,0:02:09.23,Sub,,0,0,0,,Y cuando intentan hablar, sus voces suenan raras,
+Dialogue: 0,0:02:09.23,0:02:13.39,Sub,,0,0,0,,lentas, más graves, como una cinta que va a menos velocidad.
+Dialogue: 0,0:02:13.39,0:02:16.67,Sub,,0,0,0,,Patrick lo contó después con una frase que da escalofríos:
+Dialogue: 0,0:02:16.67,0:02:19.67,Sub,,0,0,0,,sintió como si le estuvieran sacando el cerebro.
+Dialogue: 0,0:02:19.67,0:02:21.75,Sub,,0,0,0,,Y de golpe, el coche cae.
+Dialogue: 0,0:02:21.75,0:02:23.51,Sub,,0,0,0,,Revienta una rueda trasera.
+Dialogue: 0,0:02:23.51,0:02:25.47,Sub,,0,0,0,,Sean consigue frenar en el arcén y los
+Dialogue: 0,0:02:25.47,0:02:28.39,Sub,,0,0,0,,cuatro salen corriendo a esconderse entre los matorrales,
+Dialogue: 0,0:02:28.39,0:02:29.31,Sub,,0,0,0,,con los perros.
+Dialogue: 0,0:02:29.31,0:02:32.91,Sub,,0,0,0,,Esperan ahí, a oscuras, a que la luz se vaya.
+Dialogue: 0,0:02:32.91,0:02:34.51,Sub,,0,0,0,,Unos quince minutos.
+Dialogue: 0,0:02:34.51,0:02:37.31,Sub,,0,0,0,,Después vuelven, cambian la rueda y conducen
+Dialogue: 0,0:02:37.31,0:02:40.03,Sub,,0,0,0,,sin parar hasta el siguiente punto con luz:
+Dialogue: 0,0:02:40.03,0:02:42.68,Sub,,0,0,0,,el área de servicio de Mundrabilla.

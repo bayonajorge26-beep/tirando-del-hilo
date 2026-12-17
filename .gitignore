@@ -10,3 +10,5 @@ produccion/**/*.wav
 .env
 produccion/australia_me_aterra/img/
 produccion/australia_me_aterra/voz/*.mp3
+produccion/australia_me_aterra/img_seq/
+produccion/australia_me_aterra/clips/
