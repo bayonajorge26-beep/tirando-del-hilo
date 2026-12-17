@@ -21,10 +21,11 @@ const SC=[
 {a:5.68,tr:'L',draw(g,t,lt){bgBlur(g,'K2',lt,10,.5);const k=lin(t,5.76,6.0);g.save();camWrap(g,0,0,lerp(1.08,1,eo(lin(lt,0,1.6))));
   huge(g,Math.floor(t*2)%2?'04:00':'04 00',W/2,H/2-40,k,250,'#fff');kick(g,'de la madrugada',W/2,H/2+110,lin(t,6.64,6.9),34);g.restore();vign(g,.6)}},
 // 3 · una madre y sus tres hijos (el coche cruzando)
-{a:7.44,tr:'U',draw(g,t,lt){bg(g,'K1',1.15,1.05,.5,.62,lt,2,4);shade(g,.45);const x=lerp(1500,1060,lin(lt,0,2.2));car(g,x,935+Math.sin(t*9)*2,880,{lights:1});
+{a:7.44,tr:'U',draw(g,t,lt){const v=bg(g,'K2',1.12,1.75,.48,.61,lt,2.2,lerp(8,0,eo(lin(lt,0,.4))));shade(g,.12);const [cx,cy]=v.P(.48,.61);
+  g.save();g.globalCompositeOperation='screen';const r=v.S(60)*(1+.15*Math.sin(t*7));const gr=g.createRadialGradient(cx,cy,0,cx,cy,r);gr.addColorStop(0,'rgba(255,40,30,.35)');gr.addColorStop(1,'rgba(255,0,0,0)');g.fillStyle=gr;g.fillRect(cx-r,cy-r,r*2,r*2);g.restore();
   kick(g,'Una madre',W/2,140,lin(t,7.52,7.82),32);rbox(g,'y sus tres hijos',W/2,220,lin(t,8.4,8.75),64);vign(g,.55)}},
 // 4 · solos, a cientos de kilómetros
-{a:9.36,tr:'Z',draw(g,t,lt){bg(g,'K2',1.5,1.06,.48,.55,lt,3.7);shade(g,.15);
+{a:9.36,tr:'Z',draw(g,t,lt){bg(g,'K1',1.55,1.05,.5,.6,lt,3.7);shade(g,.3);coldGrade(g,.4);
   huge(g,'SOLOS',W/2,H/2-60,lin(t,9.44,9.7),200,'#fff');kick(g,'a cientos de km del pueblo más cercano',W/2,H/2+90,lin(t,10.32,10.6),30);vign(g,.6)}},
 // 5 · según ellos algo se posa sobre el techo del coche
 {a:13.05,tr:'L',draw(g,t,lt){const [dx,dy]=shk(t,15.24,.6,26);g.save();camWrap(g,dx,dy,1.03);const v=bg(g,'K3',1.12,1.34,.36,.45,lt,4);shade(g,.1);
