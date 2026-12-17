@@ -56,3 +56,16 @@ function bClip(g,c,n,crop,x,y,w,rot,k,t,hl=[]){if(k<=0)return;const [sx,sy,sw,sh
  g.fillStyle='#e9e4d8';g.fillRect(-sw*s/2-8*c.s,-sh*s/2-8*c.s,sw*s+16*c.s,sh*s+16*c.s);g.shadowColor='transparent';g.filter='sepia(.4) contrast(1.08)';g.drawImage(im,sx,sy,sw,sh,-sw*s/2,-sh*s/2,sw*s,sh*s);g.filter='none';
  hl.forEach(([t0,x0,x1,yy,h])=>{const p=eio(lin(t,t0,t0+.5));if(p<=0)return;g.save();g.globalCompositeOperation='multiply';g.fillStyle='rgba(255,214,0,.82)';g.fillRect((x0-sx)*s-sw*s/2,(yy-h/2-sy)*s-sh*s/2,(x1-x0)*s*p,h*s);g.restore()});
  g.restore();bPin(g,px,py-sh*s/2+4*c.s,c.s*1.1,lin(k,.4,.8))}
+// velocímetro sobre negro: aguja hasta val (km/h), marca roja en mark
+function gauge(g,x,y,r,val,max,k,mark){if(k<=0)return;const a0=Math.PI*.8,a1=Math.PI*2.2,A=v=>lerp(a0,a1,v/max);g.save();g.globalAlpha=cl(k*2);g.translate(x,y);
+ g.strokeStyle='rgba(255,255,255,.18)';g.lineWidth=26;g.beginPath();g.arc(0,0,r,a0,a1);g.stroke();
+ if(mark){g.strokeStyle=RED;g.beginPath();g.arc(0,0,r,A(mark),a1);g.stroke()}
+ g.strokeStyle='#fff';g.lineWidth=4;for(let v=0;v<=max;v+=20){const a=A(v),l=v%40?18:34;g.beginPath();g.moveTo(Math.cos(a)*(r-40),Math.sin(a)*(r-40));g.lineTo(Math.cos(a)*(r-40-l),Math.sin(a)*(r-40-l));g.stroke();
+  if(v%40==0){g.font=`700 28px ${MS}`;g.fillStyle='rgba(255,255,255,.8)';g.textAlign='center';g.textBaseline='middle';g.fillText(v,Math.cos(a)*(r-100),Math.sin(a)*(r-100))}}
+ const a=A(val);g.strokeStyle=val>mark?RED:'#fff';g.lineWidth=10;g.shadowColor='rgba(255,0,0,.6)';g.shadowBlur=val>mark?24:0;g.beginPath();g.moveTo(-Math.cos(a)*30,-Math.sin(a)*30);g.lineTo(Math.cos(a)*(r-60),Math.sin(a)*(r-60));g.stroke();
+ g.fillStyle='#fff';g.beginPath();g.arc(0,0,22,0,7);g.fill();g.restore()}
+// pequeño resplandor 3D (faros lejanos)
+function glow3(g,c,P,r,col,a=1){const p=c.P(P);if(!p||a<=0)return;const s=r*c.f/p[2];g.save();g.globalCompositeOperation='screen';const gr=g.createRadialGradient(p[0],p[1],0,p[0],p[1],s);gr.addColorStop(0,`rgba(${col},${a})`);gr.addColorStop(1,`rgba(${col},0)`);g.fillStyle=gr;g.fillRect(p[0]-s,p[1]-s,s*2,s*2);g.restore()}
+// cuadrilátero 3D troceado en baldosas (así no desaparece cuando una esquina queda detrás de la cámara)
+function quad3(g,c,a,b,cc,d,fill,n=12,m=4){g.fillStyle=fill;for(let i=0;i<n;i++)for(let j=0;j<m;j++){const L=(u,v)=>{const p=[0,1,2].map(k=>{const top=lerp(a[k],b[k],u),bot=lerp(d[k],cc[k],u);return lerp(top,bot,v)});return p};
+ const q=[L(i/n,j/m),L((i+1)/n,j/m),L((i+1)/n,(j+1)/m),L(i/n,(j+1)/m)].map(p=>c.P(p));if(q.some(p=>!p))continue;g.beginPath();q.forEach(([x,y],k)=>k?g.lineTo(x,y):g.moveTo(x,y));g.closePath();g.fill()}}
