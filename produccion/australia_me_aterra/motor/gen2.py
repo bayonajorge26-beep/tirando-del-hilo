@@ -17,9 +17,11 @@ PNG={
 'B':[('G8','disco'),('G15','cuaderno'),('G11','saludan brazos saludo')],
 'C':[('G9','nave'),('G10a','figuras siluetas altas'),('G3','policia')],
 }
-CFG={'01b_knowles':'K','02a_rosedale':'R','02b_rosedale':'R','03a_westall':'W','03b_westall':'W','04_boianai':'B','05_cahill':'C'}
+CL={'K':'A1 A3 A4 A2','R':'A6 A7 A5 A2','W':'A8 A9 A7 A5','B':'A10 A11 A2 A10','C':'A12 A3 A6 A13'}
+clipn=0
+CFG={'01b_knowles':'K','01a_knowles':'K','02a_rosedale':'R','02b_rosedale':'R','03a_westall':'W','03b_westall':'W','04_boianai':'B','05_cahill':'C'}
 DEF={'K':['K1','K8','K2'],'R':['R1','R5','R3'],'W':['W1','W4','W6'],'B':['B1','B2','B4'],'C':['C1','C4','C3']}
-CARD={'02a_rosedale':(2,'Los Rosedale','Rosedale, Australia','1980'),'03a_westall':(3,'Westall','Melbourne, Australia','1966'),'04_boianai':(4,'Boianai','Papúa, 1959','Junio de 1959'),'05_cahill':(5,'Kelly Cahill','Dandenong, Australia','Abril de 1993')}
+CARD={'01a_knowles':(1,'Los Knowles','Nullarbor, Australia','Enero de 1988'),'02a_rosedale':(2,'Los Rosedale','Rosedale, Australia','1980'),'03a_westall':(3,'Westall','Melbourne, Australia','1966'),'04_boianai':(4,'Boianai','Papúa, 1959','Junio de 1959'),'05_cahill':(5,'Kelly Cahill','Dandenong, Australia','Abril de 1993')}
 U={'cero':0,'uno':1,'dos':2,'tres':3,'cuatro':4,'cinco':5,'seis':6,'siete':7,'ocho':8,'nueve':9,'diez':10,'once':11,'doce':12,'trece':13,'catorce':14,'quince':15,'dieciseis':16,'diecisiete':17,'dieciocho':18,'diecinueve':19,'veinte':20,'veintiuno':21,'veintidos':22,'veintitres':23,'veinticuatro':24,'veinticinco':25,'veintiseis':26,'veintisiete':27,'veintiocho':28,'veintinueve':29,'treinta':30,'cuarenta':40,'cincuenta':50,'sesenta':60,'setenta':70,'ochenta':80,'noventa':90,'cien':100,'ciento':100,'doscientos':200,'trescientos':300,'cuatrocientos':400,'quinientos':500,'seiscientos':600,'setecientos':700,'ochocientos':800,'novecientos':900,'mil':1000}
 def parse_num(toks):
     tot=0;cur=0
@@ -29,6 +31,7 @@ def parse_num(toks):
         if v==1000: cur=(cur or 1)*1000; tot+=cur; cur=0
         else: cur+=v
     return tot+cur
+ICONS=[('eye','vieron vio ver mirando mirar ojos observ testigos'),('clock','reloj hora madrugada minutos'),('search','pruebas analisis investig busc'),('alert','miedo peligro panico'),('doc','informe documento expediente archivo registr'),('pin','lugar pueblo zona ciudad'),('light','luz luces brill resplandor foco')]
 STOP=set('de la el en y a que los las un una se su sus por con del al lo es no pero como para mas ya le me ni o si hay fue era son'.split())
 P=sys.argv[1]; out=sys.argv[2]; K=CFG[P]
 w=re.findall(r'\["([^"]+)", ([\d.]+), ([\d.]+)\]',open(f'../voz/words_{P}.js').read())
@@ -58,6 +61,14 @@ for b in beats:
 if sc:
     if scenes and T[sc[-1][-1]]-T[sc[0][0]]<2: scenes[-1]+=sc
     else: scenes.append(sc)
+if P in CARD:
+    flat=[b for sc_ in scenes for b in sc_]
+    flat=[b for b in flat if T[b[0]]>=1.8]
+    scenes=[];sc=[]
+    for b in flat:
+        sc.append(b)
+        if T[sc[-1][-1]]-T[sc[0][0]]>=2.5: scenes.append(sc);sc=[]
+    if sc: scenes[-1]+=sc if scenes else []
 random.seed(P)
 lines=[f'// {P} · v2: imágenes y PNG según lo que dice la voz']
 if P in CARD:
@@ -119,28 +130,68 @@ for si,s in enumerate(scenes):
         if NW[i]=='segun':
             m=' '.join(words[i:i+3]).rstrip('.,;:')
             els.append(f"['s','{q(m.upper())}',1470,300,'{cue(i,first)}',40,{{rot:.05}}]"); break
-    # textos clave por beat (no todos)
+    # texto cinético / números / lista / icono
+    nb=len(s); short=[b for b in s if len(b)<=5]
+    hasnum=any(e.startswith("['h'") for e in els)
+    keys=[]
     for b in s:
         ws=[(i,len(NW[i])) for i in b if NW[i] not in STOP]
-        if len(b)<4: continue
+        if len(b)<2: continue
         best=None;bs=-1
-        for st in range(len(b)-2):
-            win=b[st:st+4] if len(b)-st>=4 else b[st:]
+        for st in range(max(1,len(b)-2)):
+            win=b[st:st+4]
             sc_=sum(len(NW[i]) for i in win if NW[i] not in STOP)
             if sc_>bs: bs=sc_;best=win
-        if bs<14: continue
-        txt=' '.join(words[i] for i in best).strip('.,;:!?…¿¡ ')
-        txt=txt[0].upper()+txt[1:]
-        c=0 if best[0]==first else cue(best[0],first)
-        y=930 if ci%2==0 else 820; ci+=1
-        endb=b[-1]
-        els.append(f"['r','{q(txt)}',W/2,{y},{repr(c) if c else 0},52,{{out:{round(min(3.0,T[endb]-T[best[0]]+0.5),2)}}}]")
-    els=els[:5]
+        while best and NW[best[-1]] in STOP: best=best[:-1]
+        while best and NW[best[0]] in STOP: best=best[1:]
+        if bs>=6 and len(best)>=2:
+            txt=' '.join(words[i] for i in best).strip('.,;:!?…¿¡ ')
+            keys.append((best[0],txt,b))
+    pat=si%4
+    ic=None
+    for i in idxs:
+        for it,kk in ICONS:
+            if any(NW[i].startswith(k_) for k_ in kk.split()): ic=(it,i);break
+        if ic:break
+    if hasnum:
+        # contador grande: sustituye la h estática
+        m=[e for e in els if e.startswith("['h'")][0]; els.remove(m)
+        v=re.search(r"'h','([^']+)'",m).group(1); cu_=re.search(r"',W/2,H/2-120,'([^']+)'",m).group(1)
+        vv=v.replace('.','')
+        els.append(f"['x',(g,t,lt,k,vv,e)=>countUp(g,0,{vv},'',W/2,H/2-140,cl((t-e.t0)/1.2),280,'#fff'),0,0,'{cu_}',0,{{out:2.6}}]")
+        if keys: els.append(f"['k','{q(keys[0][1])}',W/2,H/2+50,'{cue(keys[0][0],first) if keys[0][0]!=first else 0}',30,{{out:2.8}}]".replace("'0'","0"))
+    elif nb>=3 and len(short)>=3:
+        for n_,(i0,txt,b) in enumerate(keys[:3]):
+            c=0 if i0==first else cue(i0,first)
+            els.append(f"['r','{q(txt[0].upper()+txt[1:])}',150,{300+n_*120},{repr(c) if c else 0},52,{{al:'left',out:{round(max(1.2,T[s[-1][-1]]-T[i0]+.4),2)}}}]")
+    elif keys:
+        i0,txt,b=keys[0]; c=0 if i0==first else cue(i0,first); dur=round(min(3.2,T[b[-1]]-T[i0]+.6),2)
+        if pat in(0,2):
+            els.append(f"['x',(g,t,lt,k,v,e)=>KIN(g,'{q(txt)}',W/2,{330 if pat==0 else 760},k,t,e.t0,{78 if len(txt)<24 else 64}),0,0,{repr(c) if c else 0},0,{{out:{dur}}}]")
+        elif pat==1:
+            els.append(f"['x',(g,t,lt,k,v,e)=>KIN(g,'{q(txt)}',150,500,k,t,e.t0,{70 if len(txt)<24 else 58},'left'),0,0,{repr(c) if c else 0},0,{{out:{dur}}}]")
+        else:
+            els.append(f"['k','{q(' '.join(words[i] for i in b[:3]).strip(chr(44)+chr(46)))}',W/2,H/2-100,0,30,{{out:{dur}}}]")
+            els.append(f"['t','{q(txt)}',W/2,H/2,{repr(c) if c else 0},70,{{out:{dur}}}]")
+        if len(keys)>1:
+            i1,t1,b1=keys[1]; c1=cue(i1,first)
+            els.append(f"['r','{q(t1[0].upper()+t1[1:])}',W/2,930,'{c1}',50,{{out:{round(min(3,T[b1[-1]]-T[i1]+.5),2)}}}]")
+    if ic and not hasnum and ic[0]:
+        c=cue(ic[1],first); xx=1650 if si%2==0 else 270
+        els.append(f"['x',(g,t,lt,k,v,e)=>ICON(g,'{ic[0]}',{xx},300,1.2,k,t),0,0,'{c}',0,{{out:2.6}}]")
+    els=els[:6]
+    if si%6==4 and si>1 and not any(e.startswith("['p'") or e.startswith("['x',(g,t,lt,k,vv") for e in els):
+        cid=CL[K].split()[clipn%4]; clipn+=1
+        txt=keys[0][1] if keys else ''
+        els=[f"['c','',0,0,0,0,{{id:'{cid}'}}]"]
+        if txt: els.append(f"['r','{q(txt[0].upper()+txt[1:])}',W/2,975,0,50,{{out:3.5}}]")
+        lines.append(f"S('{cu}',{{dark:'24,26,30',el:[{','.join(els)}]}});"); continue
+    fxs=['','fog','flick','',''][si%5]
     mode=si%5
     if mode==3 and not found:
         sc=f"S('{cu}',{{blur:['{bg}',14,.6],el:[{','.join(els)}]}});"
     else:
-        sc=f"S('{cu}',{{bg:['{bg}',{z0},{z1},{fx},{fy}],shade:.18,el:[{','.join(els)}]}});"
+        sc=f"S('{cu}',{{bg:['{bg}',{z0},{z1},{fx},{fy}],shade:.18,fx:'{fxs}',el:[{','.join(els)}]}});"
     lines.append(sc)
 lines.append('const SC=BUILD();')
 open(out,'w').write('\n'.join(lines)+'\n'); print(P,len(scenes),'escenas')

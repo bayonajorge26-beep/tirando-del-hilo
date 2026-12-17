@@ -66,7 +66,7 @@ function note(g,txt,x,y,k,t,t0,size=34,op={}){const lines=tw(txt,t,t0,op.cps||22
 const CLIPR={x:320,y:150,w:1280,h:720};
 function clipFrame(g,src,k,t,e){const r=CLIPR;const s=lerp(.9,1,back(cl(k)));g.save();g.globalAlpha=cl(k*3);g.translate(r.x+r.w/2,r.y+r.h/2);g.scale(s,s);g.translate(-r.w/2,-r.h/2);
  g.shadowColor='rgba(0,0,0,.85)';g.shadowBlur=60;g.shadowOffsetY=20;g.fillStyle='#ece4cf';g.fillRect(-14,-14,r.w+28,r.h+28);g.shadowColor='transparent';g.fillStyle='#050505';g.fillRect(0,0,r.w,r.h);g.restore();
- kick(g,'Metraje real',W/2,r.y-60,k,26);if(src)kick(g,src,W/2,r.y+r.h+62,lin(t,e.t0+.4,e.t0+.8),18,'center','#d8d2c4')}
+ if(e.op.label)kick(g,e.op.label,W/2,r.y-60,k,26);if(src)kick(g,src,W/2,r.y+r.h+62,lin(t,e.t0+.4,e.t0+.8),18,'center','#d8d2c4')}
 // reloj con los minutos perdidos en rojo
 function clockMiss(g,x,y,r,m0,miss,k,t){if(k<=0)return;g.save();g.globalAlpha=cl(k*2);g.translate(x,y);const s=lerp(.8,1,back(cl(k)));g.scale(s,s);sh(g,30);g.fillStyle='#ece4cf';g.beginPath();g.arc(0,0,r,0,7);g.fill();g.shadowColor='transparent';
  const a0=m0/60*Math.PI*2-Math.PI/2,fill=cl(k*1.2-.2);g.fillStyle='rgba(227,18,27,.85)';g.beginPath();g.moveTo(0,0);g.arc(0,0,r*.9,a0,a0+miss/60*Math.PI*2*fill);g.closePath();g.fill();
