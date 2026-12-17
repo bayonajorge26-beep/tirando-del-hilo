@@ -8,3 +8,5 @@ produccion/**/*.mp4
 produccion/**/*.wav
 *.log
 .env
+produccion/australia_me_aterra/img/
+produccion/australia_me_aterra/voz/*.mp3
