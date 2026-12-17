@@ -20,7 +20,7 @@ const HITS={big:[V['146'],V.trece,V['200'],V.golpe,V.cae,V.quince],stamps:[V.seg
 const NB=[V.nul,V.carretera];
 const SC=[
 // 0 · expediente 1/5
-{a:0,tr:null,draw(g,t,lt){expCard(g,t,lt,1,'Los Knowles','Nullarbor, Australia','Enero de 1988');flagSwipe(g,lt,0,1.1);kick(g,'primero tienes que entender la carretera',W/2,H-140,lin(t,V.carretera-.9,V.carretera-.6),22,'center','#d8d2c4')}},
+{a:0,tr:null,draw(g,t,lt){expCard(g,t,lt,1,'Los Knowles','Nullarbor, Australia','Enero de 1988');kick(g,'primero tienes que entender la carretera',W/2,H-140,lin(t,V.carretera-.9,V.carretera-.6),22,'center','#d8d2c4')}},
 // 1 · el Nullarbor en el mapa, del tamaño de media España
 {a:V.nul-.1,tr:'Z',draw(g,t,lt){const c=wLerp(wcam(3315,1505,1.85),wcam(3268,1500,3.1),lin(lt,0,2.2));auMap(g,c);const [x,y]=P2(c,'nul');
   spainOn(g,c,AUP.nul[0]+6,AUP.nul[1]-14,.71,lin(t,V.media,V.media+.6));{const [sx,sy]=c.P(AUP.nul[0]+6,AUP.nul[1]-60);kick(g,'media España',sx,sy,lin(t,V.media+.4,V.media+.7),22)}pinC(g,x,y,lin(lt,1.6,1.9));pulse(g,x,y,t,lin(lt,1.6,1.9)*(1-lin(t,V.media,V.media+.3)));
@@ -76,15 +76,17 @@ const SC=[
 {a:V.luz-.1,tr:'L',draw(g,t,lt){const v=bg(g,'K1',1.15,1.4,.5,.6,lt,5.5);shade(g,.4);coldGrade(g,.4);const [hx,hy]=v.P(.5,.5);egg(g,hx,hy,lerp(10,22,lin(lt,0,5)),lin(t,V.luz+.5,V.luz+1),t);
   kick(g,'Primero ven una luz',W/2,150,lin(t,V.luz,V.luz+.3),32);rbox(g,'en el horizonte',W/2,230,lin(t,V.horiz,V.horiz+.4),60);
   const kt=lin(t,V.camion,V.camion+.5);if(kt>0){cut(g,'G18',1500,960,420*eo(kt),{a:kt*.85,f:'brightness(.45) saturate(.6)'});title(g,'¿un camión?',1500,520,kt,56)}vign(g,.55)}},
-// 14 · ESQUEMA visto desde arriba: la luz se acerca (1), se pone a su altura (2) y aparece detrás (3)
-{a:V.pero-.1,tr:'Z',draw(g,t,lt){bgDark(g,t,'34,34,40');g.save();camWrap(g,0,0,lerp(1,1.06,lin(lt,0,9)));const ry=640,cx=W/2+260;topRoad(g,ry,280,t,0);topCar(g,cx,ry+60,240,eo(lin(lt,0,.4)));
-  const P=[[-80,ry-50],[cx-470,ry-60],[cx,ry-210],[cx+470,ry+60]],TK=[[V.rapido-.3,V.rapido+1.1],[V.altura,V.altura+1],[V.detras-.4,V.detras+.8]];
-  const pos=tt=>{let p=P[0];TK.forEach(([a,b],i)=>{const e=eio(lin(tt,a,b));p=[lerp(p[0],P[i+1][0],e),lerp(p[1],P[i+1][1],e)]});return p};
-  g.save();g.strokeStyle='rgba(255,215,120,.55)';g.lineWidth=4;g.setLineDash([14,12]);g.beginPath();for(let tt=TK[0][0];tt<=t;tt+=.05){const [x,y]=pos(tt);tt===TK[0][0]?g.moveTo(x,y):g.lineTo(x,y)}g.stroke();g.restore();
-  const [ex,ey]=pos(t);egg(g,ex,ey,30,lin(lt,.2,.6),t);
-  [[1,V.rapido,'se acerca'],[2,V.altura,'a su altura'],[3,V.detras,'detrás']].forEach(([n,t0,l],i)=>{const [x,y]=P[i+1];const k=lin(t,t0+.4,t0+.7);stepN(g,n,x,y+(i==1?-90:110),k);kick(g,l,x,y+(i==1?-150:170),k,20)});g.restore();
+// 14 · ESQUEMA 3D: carretera en perspectiva, el coche en volumen y la luz que le da la vuelta (1 se acerca, 2 a su altura, 3 detrás)
+{a:V.pero-.1,tr:'Z',draw(g,t,lt){const TK=[[V.pero,V.rapido+1.1],[V.altura-.2,V.altura+.9],[V.detras-.5,V.detras+.8]];
+  const P=[[5200,300,0],[1500,230,-40],[60,230,-430],[-1150,210,0]];
+  const pos=tt=>{let p=P[0];TK.forEach(([a,b],i)=>{const e=eio(lin(tt,a,b));p=p.map((v,j)=>lerp(v,P[i+1][j],e))});return p};
+  const u=lin(lt,0,V.detras+2-(V.pero-.1));const c=cam3([0,90,0],lerp(Math.PI+.62,Math.PI-.42,eio(u)),lerp(.36,.52,eio(u)),lerp(1900,1550,eio(u)),1300);
+  ground3(g,c,t*1400);car3(g,c);
+  g.save();g.strokeStyle='rgba(255,215,120,.6)';g.lineWidth=4;g.setLineDash([14,12]);g.beginPath();let first=true;for(let tt=TK[0][0];tt<=t;tt+=.05){const q=c.P(pos(tt).map((v,j)=>j==1?3:v));if(!q)continue;first?g.moveTo(q[0],q[1]):g.lineTo(q[0],q[1]);first=false}g.stroke();g.restore();
+  light3(g,c,pos(t),t,eo(lin(lt,.1,.6)),60);
+  [[1,V.rapido,'se acerca'],[2,V.altura,'a su altura'],[3,V.detras,'detrás']].forEach(([n,t0,l],i)=>{const q=c.P([P[i+1][0],3,P[i+1][2]]);if(!q)return;const k=lin(t,t0+.4,t0+.7);g.save();g.strokeStyle=`rgba(227,18,27,${cl(k*2)})`;g.lineWidth=3;g.setLineDash([6,6]);const q2=c.P(P[i+1]);if(q2){g.beginPath();g.moveTo(q[0],q[1]);g.lineTo(q2[0],q2[1]);g.stroke()}g.restore();stepN(g,n,q[0],q[1]+40,k);kick(g,l,q[0],q[1]+100,k,20)});
   stamp(g,'SEGÚN LA FAMILIA',1500,960,.04,lin(t,V.segfam,V.segfam+.3),40);
-  swapBox(g,[[V.pero,'la luz no se comporta como un camión'],[V.rapido-.2,'se acerca demasiado rápido'],[V.altura,'se pone a la altura del coche'],[V.detras-.2,'y luego aparece detrás']],t,W/2,150,54);vign(g,.45)}},
+  swapBox(g,[[V.pero,'la luz no se comporta como un camión'],[V.rapido-.2,'se acerca demasiado rápido'],[V.altura,'se pone a la altura del coche'],[V.detras-.2,'y luego aparece detrás']],t,W/2,150,54);vign(g,.5)}},
 // 15 · un huevo dentro de una huevera
 {a:V.desc-.1,tr:'L',draw(g,t,lt){const v=bg(g,'K3',1.08,1.6,.4,.42,lt,5.5);shade(g,.12);const [ex,ey]=v.P(.405,.415);egg(g,ex,ey,v.S(32),.85,t);tag(g,ex,ey-v.S(30),ex+420,ey-v.S(30)-170,'la luz',lin(t,V.desc+.5,V.desc+1.1));
   kick(g,'Faye la describe con una imagen muy concreta',W/2,860,lin(t,V.desc,V.desc+.3),26);rbox(g,'«un huevo dentro de una huevera»',W/2,945,lin(t,V.huevo,V.huevo+.4),58);vign(g,.55)}},
@@ -103,7 +105,7 @@ const SC=[
   stamp(g,'SEGÚN LA FAMILIA',W/2,260,-.04,lin(t,V.entonces+.4,V.entonces+.7),42);huge(g,'UN GOLPE SECO',W/2,H/2+40,lin(t,V.golpe,V.golpe+.2),150,'#fff');kick(g,'en el techo',W/2,H/2+160,lin(t,V.techo,V.techo+.3),34);vign(g,.6)}},
 // 20 · algo se ha posado encima: el coche expuesto sobre negro con la luz en el techo
 {a:V.posado-.1,tr:'Z',draw(g,t,lt){bgDark(g,t,'30,30,36');spot(g,W/2,560,950,1);const r=exhibit(g,'G1',W/2,640,1150,t,lin(lt,0,.6));
-  egg(g,W/2+40,r.top+30,70,eo(lin(lt,.3,.9)),t);
+  if(r)egg(g,W/2+40,r.top+30,70,eo(lin(lt,.3,.9)),t);
   title(g,'algo se ha posado encima',W/2,140,lin(t,V.posado,V.posado+.35),66);swapBox(g,[[V.vent,'Faye baja la ventanilla'],[V.toca,'saca la mano y toca lo que hay arriba']],t,W/2,230,46);vign(g,.5)}},
 // 21 · blando, como de esponja, y caliente
 {a:V.blando-.4,tr:'L',draw(g,t,lt){bgBlur(g,'K3',lt,9,.35);const warm=lin(t,V.caliente,V.caliente+1);g.save();g.globalCompositeOperation='overlay';g.fillStyle=`rgba(255,120,40,${.35*warm})`;g.fillRect(0,0,W,H);g.restore();
@@ -111,17 +113,19 @@ const SC=[
 // 22 · un polvo negro, como ceniza
 {a:V.mete-.1,tr:'Z',draw(g,t,lt){bg(g,'K3',1.3,1.1,.45,.45,lt,5,8);shade(g,.3);ash(g,t,lin(t,V.polvo,V.polvo+.8));
   kick(g,'Cuando mete la mano',W/2,H/2-100,lin(t,V.mete,V.mete+.3),32);rbox(g,'cubierta de un polvo negro',W/2,H/2,lin(t,V.polvo,V.polvo+.4),70);kick(g,'como ceniza',W/2,H/2+100,lin(t,V.ceniza,V.ceniza+.3),32);vign(g,.6)}},
-// 23 · lo que viene después (gancho)
-{a:V.viene-.1,tr:'U',draw(g,t,lt){bg(g,'K4',1.4,1.25,.55,.45,lt,4,lerp(22,10,lin(lt,0,4)));shade(g,.55);leak(g,lt,.7,false);kick(g,'Lo que viene después',W/2,H/2-70,lin(t,V.viene,V.viene+.3),36);rbox(g,'es lo que ha hecho famoso este caso',W/2,H/2+30,lin(t,V.famoso-.3,V.famoso+.1),64);vign(g,.6)}},
+// 23 · lo que viene después: el recorte real de The Canberra Times (21 ene 1988) con la frase subrayada
+{a:V.viene-.1,tr:'U',draw(g,t,lt){doc(g,'D1',t,lt,{keys:[[V.viene-.1,344,330,.62],[V.famoso-.2,344,330,.62],[V.famoso+.9,400,370,1.45]],hl:[[V.famoso,325,650,361,26],[V.famoso+.35,62,330,379,26]],src:'THE CANBERRA TIMES · 21 DE ENERO DE 1988'});
+  rbox(g,'lo que ha hecho famoso este caso',W/2,H-150,lin(t,V.famoso-.3,V.famoso+.1),56)}},
 // 24 · el coche vibra y se levanta del suelo
 {a:V.seg4-.1,tr:'Z',draw(g,t,lt){const [dx,dy]=shk(t,V.vibrar,3,9);g.save();camWrap(g,dx,dy+lerp(0,-60,eio(lin(t,V.levanta,V.levanta+2))),1.08);bg(g,'K4',1.05,1.2,.55,.5,lt,5);shade(g,.1);g.restore();
   stamp(g,'SEGÚN LOS CUATRO',1480,220,.05,lin(t,V.seg4,V.seg4+.3),42);swapBox(g,[[V.vibrar,'el coche empieza a vibrar'],[V.levanta,'y se levanta del suelo']],t,W/2,940,62);vign(g,.55)}},
 // 25 · TABLERO: lo que pasa dentro del coche (olor, humo, zumbido, voces)
-{a:V.olor-.1,tr:'L',draw(g,t,lt){const KF=[[V.olor,1000,780,.82],[V.cadaver+.2,1250,620,.95],[V.humo+.2,1450,780,.95],[V.zumb+.2,1350,900,.85],[V.raras+.2,1550,960,.88],[V.cinta+.6,1360,840,.8]];
+{a:V.olor-.1,tr:'L',draw(g,t,lt){const KF=[[V.olor,1000,780,.82],[V.cadaver+.2,1250,620,.95],[V.humo+.2,1450,780,.95],[V.zumb+.2,1350,900,.85],[V.raras+.2,1550,960,.88],[V.cinta+.4,1250,1000,.95]];
   let c=bCam(KF[0][1],KF[0][2],KF[0][3]);for(let i=1;i<KF.length;i++)c=bLerp(c,bCam(KF[i][1],KF[i][2],KF[i][3]),lin(t,KF[i][0]-.6,KF[i][0]+.6));board(g,c,t);
   const PH=[700,700],N=[['olor a\ncadáver',1430,430,.03,V.cadaver],['humo\nnegro',1960,760,-.04,V.humo],['zumbido\ngrave',1380,1130,.025,V.zumb],['voces lentas\ny más graves',2010,1250,-.03,V.raras]];
   N.forEach(([,x,y,,t0],i)=>{const from=i?[N[i-1][1],N[i-1][2]-60]:[PH[0],PH[1]-250];bThread(g,c,[from,[x,y-60]],lin(t,t0-.1,t0+.5))});
   polaroid(g,c,'K8',PH[0],PH[1],600,-.04,lin(lt,0,.5),'dentro del coche');N.forEach(([tx,x,y,r,t0])=>bNote(g,c,tx,x,y,r,lin(t,t0,t0+.4),50));
+  bClip(g,c,'D1',[50,955,610,85],950,1330,760,.02,lin(t,V.raras+.2,V.raras+.6),t,[[V.cinta,62,650,981,26],[V.cinta+.35,62,330,1008,26]]);
   kick(g,'Un olor horrible llena el interior',W/2,90,lin(t,V.olor,V.olor+.3)*(1-lin(t,V.zumb-.3,V.zumb)),26);kick(g,'como una cinta que va a menos velocidad',W/2,H-70,lin(t,V.cinta,V.cinta+.3),26);vign(g,.5)}},
 // 27 · Patrick: como si le estuvieran sacando el cerebro
 {a:V.patr2-.1,tr:'L',draw(g,t,lt){bgBlur(g,'K8',lt,14,.6);ficha(g,'Patrick Knowles','Hijo de Faye\nIba en el coche',560,H/2,lin(lt,0,.45),{head:'Testigo',w:600});
