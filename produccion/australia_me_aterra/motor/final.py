@@ -1,4 +1,4 @@
-# Montaje final de «Las Abducciones Me Aterran…»
+# Montaje final de «Las Australia Me Aterra…»
 # 1) mete el metraje real en las ventanas reservadas (tl_<parte>.json -> clips) de cada bloque
 # 2) normaliza intro y CTA y lo une todo en orden (intro · caso 1 · CTA · casos 2-5 · cierre)
 # 3) mezcla: voz + efectos + audio de intro/CTA + música ElevenLabs de Rusia (una pista por bloque, sin repetir),
@@ -7,8 +7,8 @@
 import subprocess, sys, json, os, numpy as np
 CLIPS, MUS, OUT = sys.argv[1], sys.argv[2], sys.argv[3]
 OUTD = '/tmp/out'; TMP = '/tmp/final'; SR = 48000; os.makedirs(TMP, exist_ok=True)
-INTRO = '/mnt/project-files/abducciones_me_aterran/Abducciones_intro_v2.mp4'; CTA = '../../../cta/CTA_Suscribete_TDH_v7.mp4'
-ORDEN = ['intro', '01a_schirmer', '01b_schirmer', 'cta', '02_godfrey', '03_llanca', '04_allagash', '05_andreasson', '06_cierrep']
+CTA = '../../../cta/CTA_Suscribete_TDH_v7.mp4'
+ORDEN = ['00_intro', '01a_knowles', '01b_knowles', 'cta', '02a_rosedale', '02b_rosedale', '03a_westall', '03b_westall', '04_boianai', '05_cahill', '06_cierre']
 VENC = ['-c:v', 'libx264', '-preset', 'medium', '-crf', '19', '-pix_fmt', 'yuv420p', '-r', '30']
 AENC = ['-c:a', 'pcm_s16le', '-ar', str(SR), '-ac', '2']
 def run(c): subprocess.run(c, check=True)
@@ -17,8 +17,8 @@ X, Y, CW, CH = 320, 150, 1280, 720  # = CLIPR de escenas.js
 segs = []
 for p in ORDEN:
     o = f'{TMP}/{p}.mkv'
-    if p in ('intro', 'cta'):
-        src = INTRO if p == 'intro' else CTA
+    if p == 'cta':
+        src = CTA
         if not os.path.exists(o): run(['ffmpeg', '-v', 'error', '-y', '-i', src, '-vf', 'scale=1920:1080,fps=30,format=yuv420p', '-af', 'aresample=48000', *VENC, *AENC, o])
         segs.append(o); continue
     src = f'{OUTD}/{p}.mkv'; tl = json.load(open(f'/tmp/fr/tl_{p}.json'))
@@ -65,13 +65,13 @@ for p, s in zip(ORDEN, segs): put(voz, load(s), T0[p])  # audio de cada bloque (
 LV = lufs(voz); print('voz', LV)
 # una pista distinta por bloque (biblioteca de Rusia, ElevenLabs), tramo estable [a,b] como en Rusia
 FLAT = 'highpass=f=35,dynaudnorm=f=500:g=31:p=0.5:m=10,acompressor=threshold=-22dB:ratio=4:attack=10:release=400,alimiter=limit=0.4:attack=3:release=200'
-CAMAS = [('00_intro', 28, 110, 0, T0['01a_schirmer']),
-         ('01_petrozavodsk', 15, 112, T0['01a_schirmer'], T0['cta'] + 1.5),
-         ('02_dalnegorsk', 10, 110, T0['02_godfrey'] - 0.5, T0['03_llanca']),
-         ('03_pereslavl', 4, 112, T0['03_llanca'], T0['04_allagash']),
-         ('04_mir', 15, 112, T0['04_allagash'], T0['05_andreasson']),
-         ('05_voronezh', 35, 100, T0['05_andreasson'], T0['06_cierrep']),
-         ('06_cierre', 12, 92, T0['06_cierrep'], TOTAL)]
+CAMAS = [('00_intro', 28, 110, 0, T0['01a_knowles']),
+         ('01_petrozavodsk', 15, 112, T0['01a_knowles'], T0['cta'] + 1.5),
+         ('02_dalnegorsk', 10, 110, T0['02a_rosedale'] - 0.5, T0['03a_westall']),
+         ('03_pereslavl', 4, 112, T0['03a_westall'], T0['04_boianai']),
+         ('04_mir', 15, 112, T0['04_boianai'], T0['05_cahill']),
+         ('05_voronezh', 35, 100, T0['05_cahill'], T0['06_cierre']),
+         ('06_cierre', 12, 92, T0['06_cierre'], TOTAL)]
 XF = 4.0; FADE = 3.0; DEBAJO = 20.0
 bed = np.zeros((N, 2), np.float32)
 for k, (pista, a, b, t0, t1) in enumerate(CAMAS):
