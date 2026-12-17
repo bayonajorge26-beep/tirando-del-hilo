@@ -16,7 +16,7 @@ const V={};[
  ['patr2','Patrick lo conto'],['frase','una frase que'],['cerebro','sacando el cerebro'],['cae','el coche cae'],['rueda','Revienta una rueda'],['frenar','Sean consigue frenar'],['corriendo','salen corriendo'],['matorr','entre los matorrales'],
  ['esperan','Esperan ahi'],['oscuras','a oscuras'],['quince','Unos quince'],['vuelven','Despues vuelven'],['rueda2','cambian la rueda'],['punto','siguiente punto con luz'],['mund','el area de servicio']
 ].forEach(([k,ph])=>V[k]=Q(ph));
-const HITS={big:[V['146'],V.trece,V['200'],V.golpe,V.cae,V.quince],stamps:[V.segfam,V.segrel,V.seg4],notes:[V.cerebro-1.2]};
+const HITS={big:[V['146'],V.trece,V['200'],V.golpe,V.cae,V.quince],stamps:[V.segfam,V.segrel,V.seg4,V.cadaver,V.humo,V.zumb,V.raras],notes:[V.cerebro-1.2]};
 const NB=[V.nul,V.carretera];
 const SC=[
 // 0 · expediente 1/5
@@ -76,12 +76,15 @@ const SC=[
 {a:V.luz-.1,tr:'L',draw(g,t,lt){const v=bg(g,'K1',1.15,1.4,.5,.6,lt,5.5);shade(g,.4);coldGrade(g,.4);const [hx,hy]=v.P(.5,.5);egg(g,hx,hy,lerp(10,22,lin(lt,0,5)),lin(t,V.luz+.5,V.luz+1),t);
   kick(g,'Primero ven una luz',W/2,150,lin(t,V.luz,V.luz+.3),32);rbox(g,'en el horizonte',W/2,230,lin(t,V.horiz,V.horiz+.4),60);
   const kt=lin(t,V.camion,V.camion+.5);if(kt>0){cut(g,'G18',1500,960,420*eo(kt),{a:kt*.85,f:'brightness(.45) saturate(.6)'});title(g,'¿un camión?',1500,520,kt,56)}vign(g,.55)}},
-// 14 · la luz no se comporta como un camión: se acerca, se pone a su altura, aparece detrás
-{a:V.pero-.1,tr:'Z',draw(g,t,lt){bg(g,'K1',1.1,1.05,.5,.62,lt,8,6);shade(g,.55);coldGrade(g,.4);const cx=W/2+80,cy=930;car(g,cx,cy+Math.sin(t*9)*2,820,{lights:1});
-  const a1=lin(t,V.rapido-.3,V.rapido+1.2),a2=lin(t,V.altura,V.altura+1),a3=lin(t,V.detras-.4,V.detras+.8);
-  let ex=lerp(-80,cx-120,eio(a1)),ey=lerp(520,560,eio(a1)),r=lerp(14,60,eio(a1));ex=lerp(ex,cx-80,eio(a2));ey=lerp(ey,450,eio(a2));ex=lerp(ex,cx+620,eio(a3));ey=lerp(ey,640,eio(a3));r=lerp(r,48,eio(a3));
-  egg(g,ex,ey,r,lin(lt,.2,.6),t);stamp(g,'SEGÚN LA FAMILIA',1480,330,.05,lin(t,V.segfam,V.segfam+.3),40);
-  swapBox(g,[[V.pero,'la luz no se comporta como un camión'],[V.rapido-.2,'se acerca demasiado rápido'],[V.altura,'se pone a la altura del coche'],[V.detras-.2,'y luego aparece detrás']],t,W/2,150,54);vign(g,.55)}},
+// 14 · ESQUEMA visto desde arriba: la luz se acerca (1), se pone a su altura (2) y aparece detrás (3)
+{a:V.pero-.1,tr:'Z',draw(g,t,lt){bgDark(g,t,'34,34,40');g.save();camWrap(g,0,0,lerp(1,1.06,lin(lt,0,9)));const ry=640,cx=W/2+260;topRoad(g,ry,280,t,0);topCar(g,cx,ry+60,240,eo(lin(lt,0,.4)));
+  const P=[[-80,ry-50],[cx-470,ry-60],[cx,ry-210],[cx+470,ry+60]],TK=[[V.rapido-.3,V.rapido+1.1],[V.altura,V.altura+1],[V.detras-.4,V.detras+.8]];
+  const pos=tt=>{let p=P[0];TK.forEach(([a,b],i)=>{const e=eio(lin(tt,a,b));p=[lerp(p[0],P[i+1][0],e),lerp(p[1],P[i+1][1],e)]});return p};
+  g.save();g.strokeStyle='rgba(255,215,120,.55)';g.lineWidth=4;g.setLineDash([14,12]);g.beginPath();for(let tt=TK[0][0];tt<=t;tt+=.05){const [x,y]=pos(tt);tt===TK[0][0]?g.moveTo(x,y):g.lineTo(x,y)}g.stroke();g.restore();
+  const [ex,ey]=pos(t);egg(g,ex,ey,30,lin(lt,.2,.6),t);
+  [[1,V.rapido,'se acerca'],[2,V.altura,'a su altura'],[3,V.detras,'detrás']].forEach(([n,t0,l],i)=>{const [x,y]=P[i+1];const k=lin(t,t0+.4,t0+.7);stepN(g,n,x,y+(i==1?-90:110),k);kick(g,l,x,y+(i==1?-150:170),k,20)});g.restore();
+  stamp(g,'SEGÚN LA FAMILIA',1500,960,.04,lin(t,V.segfam,V.segfam+.3),40);
+  swapBox(g,[[V.pero,'la luz no se comporta como un camión'],[V.rapido-.2,'se acerca demasiado rápido'],[V.altura,'se pone a la altura del coche'],[V.detras-.2,'y luego aparece detrás']],t,W/2,150,54);vign(g,.45)}},
 // 15 · un huevo dentro de una huevera
 {a:V.desc-.1,tr:'L',draw(g,t,lt){const v=bg(g,'K3',1.08,1.6,.4,.42,lt,5.5);shade(g,.12);const [ex,ey]=v.P(.405,.415);egg(g,ex,ey,v.S(32),.85,t);
   kick(g,'Faye la describe con una imagen muy concreta',W/2,860,lin(t,V.desc,V.desc+.3),26);rbox(g,'«un huevo dentro de una huevera»',W/2,945,lin(t,V.huevo,V.huevo+.4),58);vign(g,.55)}},
@@ -113,13 +116,13 @@ const SC=[
 // 24 · el coche vibra y se levanta del suelo
 {a:V.seg4-.1,tr:'Z',draw(g,t,lt){const [dx,dy]=shk(t,V.vibrar,3,9);g.save();camWrap(g,dx,dy+lerp(0,-60,eio(lin(t,V.levanta,V.levanta+2))),1.08);bg(g,'K4',1.05,1.2,.55,.5,lt,5);shade(g,.1);g.restore();
   stamp(g,'SEGÚN LOS CUATRO',1480,220,.05,lin(t,V.seg4,V.seg4+.3),42);swapBox(g,[[V.vibrar,'el coche empieza a vibrar'],[V.levanta,'y se levanta del suelo']],t,W/2,940,62);vign(g,.55)}},
-// 25 · olor a cadáver y humo negro (dentro del coche)
-{a:V.olor-.1,tr:'L',draw(g,t,lt){bg(g,'K8',1.05,1.25,.5,.6,lt,4.5);shade(g,.2);smoke(g,t,lin(t,V.humo-.4,V.humo+1.2));
-  kick(g,'Un olor horrible',W/2,820,lin(t,V.olor,V.olor+.3),32);swapBox(g,[[V.cadaver,'como a cadáver'],[V.humo,'y entra un humo negro']],t,W/2,905,66);vign(g,.6)}},
-// 26 · un zumbido grave · las voces lentas, como una cinta a menos velocidad
-{a:V.zumb-.1,tr:'Z',draw(g,t,lt){bgDark(g,t,'26,30,40');const slow=lin(t,V.raras,V.raras+1.5);wave(g,H/2+60,t*(1-.6*slow),lerp(9,3,slow),lerp(70,120,slow),eo(lin(lt,0,.5)));
-  title(g,'un zumbido grave',W/2,170,lin(t,V.zumb,V.zumb+.35)*(1-lin(t,V.hablar-.2,V.hablar)),70);
-  swapBox(g,[[V.hablar,'cuando intentan hablar'],[V.raras,'sus voces suenan lentas, más graves'],[V.cinta,'como una cinta a menos velocidad']],t,W/2,250,52);vign(g,.45)}},
+// 25 · TABLERO: lo que pasa dentro del coche (olor, humo, zumbido, voces)
+{a:V.olor-.1,tr:'L',draw(g,t,lt){const KF=[[V.olor,1000,780,.82],[V.cadaver+.2,1250,620,.95],[V.humo+.2,1450,780,.95],[V.zumb+.2,1350,900,.85],[V.raras+.2,1550,960,.88],[V.cinta+.6,1360,840,.8]];
+  let c=bCam(KF[0][1],KF[0][2],KF[0][3]);for(let i=1;i<KF.length;i++)c=bLerp(c,bCam(KF[i][1],KF[i][2],KF[i][3]),lin(t,KF[i][0]-.6,KF[i][0]+.6));board(g,c,t);
+  const PH=[700,700],N=[['olor a\ncadáver',1430,430,.03,V.cadaver],['humo\nnegro',1960,760,-.04,V.humo],['zumbido\ngrave',1380,1130,.025,V.zumb],['voces lentas\ny más graves',2010,1250,-.03,V.raras]];
+  N.forEach(([,x,y,,t0],i)=>{const from=i?[N[i-1][1],N[i-1][2]-60]:[PH[0],PH[1]-250];bThread(g,c,[from,[x,y-60]],lin(t,t0-.1,t0+.5))});
+  polaroid(g,c,'K8',PH[0],PH[1],600,-.04,lin(lt,0,.5),'dentro del coche');N.forEach(([tx,x,y,r,t0])=>bNote(g,c,tx,x,y,r,lin(t,t0,t0+.4),50));
+  kick(g,'Un olor horrible llena el interior',W/2,90,lin(t,V.olor,V.olor+.3)*(1-lin(t,V.zumb-.3,V.zumb)),26);kick(g,'como una cinta que va a menos velocidad',W/2,H-70,lin(t,V.cinta,V.cinta+.3),26);vign(g,.5)}},
 // 27 · Patrick: como si le estuvieran sacando el cerebro
 {a:V.patr2-.1,tr:'L',draw(g,t,lt){bgBlur(g,'K8',lt,14,.6);ficha(g,'Patrick Knowles','Hijo de Faye\nIba en el coche',560,H/2,lin(lt,0,.45),{head:'Testigo',w:600});
   kick(g,'Una frase que da escalofríos',1300,300,lin(t,V.frase,V.frase+.3),26);note(g,'«Sintió como si le\nestuvieran sacando\nel cerebro»',1320,H/2+60,lin(t,V.cerebro-1.2,V.cerebro-.8),t,V.cerebro-1.2,40,{head:'Su relato',cps:34,w:660});vign(g,.5)}},
