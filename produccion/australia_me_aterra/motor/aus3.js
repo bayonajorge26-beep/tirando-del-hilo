@@ -70,10 +70,11 @@ function glow3(g,c,P,r,col,a=1){const p=c.P(P);if(!p||a<=0)return;const s=r*c.f/
 function quad3(g,c,a,b,cc,d,fill,n=12,m=4){g.fillStyle=fill;for(let i=0;i<n;i++)for(let j=0;j<m;j++){const L=(u,v)=>{const p=[0,1,2].map(k=>{const top=lerp(a[k],b[k],u),bot=lerp(d[k],cc[k],u);return lerp(top,bot,v)});return p};
  const q=[L(i/n,j/m),L((i+1)/n,j/m),L((i+1)/n,(j+1)/m),L(i/n,(j+1)/m)].map(p=>c.P(p));if(q.some(p=>!p))continue;g.beginPath();q.forEach(([x,y],k)=>k?g.lineTo(x,y):g.moveTo(x,y));g.closePath();g.fill()}}
 // ---------------- granja en 3D (Rosedale): prado, valla, depósito, objeto, moto
-function field3(g,c,o={}){const sky=g.createLinearGradient(0,0,0,H*.55);sky.addColorStop(0,o.dawn?'#1b2433':'#05070b');sky.addColorStop(1,o.dawn?'#4a4a4f':'#121a1c');g.fillStyle=sky;g.fillRect(0,0,W,H);
- quad3(g,c,[-6000,0,-6000],[6000,0,-6000],[6000,0,6000],[-6000,0,6000],o.dawn?'#1f2a1d':'#111a13',14,14);
+function field3(g,c,o={}){const sky=g.createLinearGradient(0,0,0,H*.55);sky.addColorStop(0,o.day?'#5d7186':o.dawn?'#1b2433':'#05070b');sky.addColorStop(1,o.day?'#aab4b8':o.dawn?'#4a4a4f':'#121a1c');g.fillStyle=sky;g.fillRect(0,0,W,H);
+ quad3(g,c,[-6000,0,-6000],[6000,0,-6000],[6000,0,6000],[-6000,0,6000],o.day?'#3c5532':o.dawn?'#1f2a1d':'#111a13',14,14);
  g.save();g.globalAlpha=.16;for(let i=-15;i<=15;i++){quad3(g,c,[i*400,1,-6000],[i*400+8,1,-6000],[i*400+8,1,6000],[i*400,1,6000],'#7a9a78',1,14);quad3(g,c,[-6000,1,i*400],[6000,1,i*400],[6000,1,i*400+8],[-6000,1,i*400+8],'#7a9a78',14,1)}g.restore();
  // valla
+ if(o.nofence)return;
  for(let i=-12;i<=12;i++){const x=i*200;const a=c.P([x,0,-900]),b=c.P([x,130,-900]);if(a&&b){g.strokeStyle='#4a3c2c';g.lineWidth=Math.max(1,6*c.f/a[2]);g.beginPath();g.moveTo(a[0],a[1]);g.lineTo(b[0],b[1]);g.stroke()}}
  [60,115].forEach(y=>{const s=[];for(let i=-12;i<=12;i++){const p=c.P([i*200,y,-900]);if(p)s.push(p)}g.strokeStyle='rgba(120,100,80,.8)';g.lineWidth=2;g.beginPath();s.forEach(([x,yy],k)=>k?g.lineTo(x,yy):g.moveTo(x,yy));g.stroke()})}
 function cyl3(g,c,x,z,r,h,col=[150,150,145]){const N=36,top=[],bot=[];for(let i=0;i<N;i++){const a=i/N*Math.PI*2;top.push(c.P([x+Math.cos(a)*r,h,z+Math.sin(a)*r]));bot.push(c.P([x+Math.cos(a)*r,0,z+Math.sin(a)*r]))}
@@ -83,7 +84,7 @@ function cyl3(g,c,x,z,r,h,col=[150,150,145]){const N=36,top=[],bot=[];for(let i=
 // imagen PNG como objeto en el mundo 3D (anclada por la base, ancho en unidades del mundo)
 function bill3(g,c,n,P,w,a=1,o={}){const p=c.P(P);if(!p||a<=0)return null;const im=I[n],s=c.f/p[2],ww=w*s,hh=ww*im.height/im.width;g.save();g.globalAlpha=cl(a);
  if(o.sh!==0){const q=c.P([P[0],1,P[2]]);if(q){g.fillStyle=`rgba(0,0,0,${.5*cl(a)})`;g.filter='blur(10px)';g.beginPath();g.ellipse(q[0],q[1],ww*.4,ww*.07,0,0,7);g.fill();g.filter='none'}}
- g.filter=o.f||'brightness(.9)';if(o.glow){g.shadowColor=o.glow;g.shadowBlur=60}g.drawImage(im,p[0]-ww/2,p[1]-hh,ww,hh);g.restore();return[p[0],p[1]-hh,ww,hh]}
+ g.filter=o.f||'brightness(.9)';if(o.glow){g.shadowColor=o.glow;g.shadowBlur=60}if(o.flip){g.translate(p[0],0);g.scale(-1,1);g.translate(-p[0],0)}if(o.rot){g.translate(p[0],p[1]-hh/2);g.rotate(o.rot);g.translate(-p[0],-(p[1]-hh/2))}g.drawImage(im,p[0]-ww/2,p[1]-hh,ww,hh);g.restore();return[p[0],p[1]-hh,ww,hh]}
 // anillo de hierba aplastada en el suelo: espiral antihoraria + radios intactos
 function ring3(g,c,x,z,R,t,k,spokes=6,ks=1){if(k<=0)return;g.save();const ring=(rr)=>{const s=[];for(let i=0;i<=64;i++){const a=i/64*Math.PI*2;s.push(c.P([x+Math.cos(a)*rr,2,z+Math.sin(a)*rr]))}return s};
  const o=ring(R),inn=ring(R*.25);if(o.some(p=>!p))return g.restore();g.globalAlpha=cl(k);g.fillStyle='rgba(8,10,6,.9)';g.beginPath();o.forEach(([px,py],i)=>i?g.lineTo(px,py):g.moveTo(px,py));g.closePath();g.fill();
