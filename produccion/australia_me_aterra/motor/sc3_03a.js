@@ -24,18 +24,6 @@ const V={};[
 ].forEach(([k,ph])=>V[k]=Q(ph));
 const HITS={big:[V.algo,V.avion,V.n300,V.baja,V.famosa,V.pero,V.hombres],stamps:[V.segun,V.varios,V.segal,V.prohib,V.muchos,V.relatos],notes:[V.green2]};
 const MEL=[3377.3,1601.3],WES=[3378.3,1602.9];
-// ---- el sitio en 3D (esquema, no a escala): instituto · campo de deportes · valla · The Grange (pinos)
-function box3(g,c,x0,x1,z0,z1,h,col){const F=[[[x0,0,z1],[x1,0,z1],[x1,h,z1],[x0,h,z1],[0,0,1],.85],[[x1,0,z0],[x0,0,z0],[x0,h,z0],[x1,h,z0],[0,0,-1],.6],[[x0,0,z0],[x0,0,z1],[x0,h,z1],[x0,h,z0],[-1,0,0],.7],[[x1,0,z1],[x1,0,z0],[x1,h,z0],[x1,h,z1],[1,0,0],.75],[[x0,h,z1],[x1,h,z1],[x1,h,z0],[x0,h,z0],[0,1,0],1]];
- F.forEach(([a,b,cc,d,n,l])=>{const ctr=[(a[0]+cc[0])/2,(a[1]+cc[1])/2,(a[2]+cc[2])/2];if(dot3(n,[c.C[0]-ctr[0],c.C[1]-ctr[1],c.C[2]-ctr[2]])<=0)return;poly3(g,c,[a,b,cc,d],`rgb(${col[0]*l|0},${col[1]*l|0},${col[2]*l|0})`,'rgba(0,0,0,.35)',1.5)})}
-const PINES=[];for(let i=0;i<26;i++)PINES.push([2600+rnd(i*1.3)*1800,(rnd(i*2.7)-.5)*2600,['G20a','G20b','G20c'][i%3],380+rnd(i*4.1)*260]);PINES.sort((a,b)=>a[1]-b[1]);
-function site3(g,c,o={}){field3(g,c,{day:1,nofence:1});
- quad3(g,c,[-1800,1,-1000],[800,1,-1000],[800,1,1000],[-1800,1,1000],'#4c6b3c',8,6);
- g.save();g.globalAlpha=.6;[[-1800,-1000,800,-1000],[800,-1000,800,1000],[800,1000,-1800,1000],[-1800,1000,-1800,-1000],[-500,-1000,-500,1000]].forEach(([a,b,cc,d])=>line3(g,c,[a,3,b],[cc,3,d],'#e8eee6',2));g.restore();
- box3(g,c,-3300,-2100,-900,900,320,[150,96,76]);
- for(let i=-8;i<=8;i++){const a=c.P([1000,0,i*190]),b=c.P([1000,150,i*190]);if(a&&b){g.strokeStyle='rgba(200,205,210,.8)';g.lineWidth=2;g.beginPath();g.moveTo(a[0],a[1]);g.lineTo(b[0],b[1]);g.stroke()}}
- [50,145].forEach(y=>line3(g,c,[1000,y,-1520],[1000,y,1520],'rgba(210,215,220,.7)',2));
- if(o.ring)ring3(g,c,3400,0,300,0,o.ring,0,0);
- PINES.forEach(([x,z,n,w])=>bill3(g,c,n,[x,0,z],w,1,{f:'brightness(.85) saturate(.8)',sh:0}))}
 // el objeto en el cielo del esquema
 const DSC=t=>{const A=[-4200,1500,-400],B=[-200,1150,0],Cc=[900,1150,250],D=[3400,0,0];let p=A;
  [[V.algo-.4,V.bajo+.6,B],[V.desliza-.1,V.gira+.6,Cc],[V.baja-.2,V.detras+.6,D]].forEach(([a,b,P])=>{const e=eio(lin(t,a,b));p=p.map((v,j)=>lerp(v,P[j],e))});return p};
